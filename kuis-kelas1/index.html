@@ -43,12 +43,12 @@ button{font:inherit;color:inherit}
 .topbar{display:flex;align-items:center;gap:10px}
 .topbar .grow{flex:1;min-width:0}
 /* player card */
-.player{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center}
 .ava{width:68px;height:68px;border-radius:50%;background:var(--card2);border:3px solid var(--gold);display:grid;place-items:center;font-size:2.4rem}
 .lv{font-family:var(--f-d);font-weight:800;font-size:1.35rem;line-height:1.1}
 .xpbar{height:14px;border-radius:99px;background:var(--card2);border:2px solid var(--line);overflow:hidden;margin-top:6px}
 .xpbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .5s}
-.stack{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.stack{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .mission{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .mission .grow{flex:1;min-width:180px}
 /* subjects */
@@ -181,6 +181,12 @@ button{font:inherit;color:inherit}
 @media (max-width:420px){.avatars{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .field{width:100%;font:600 1.3rem var(--f-d);padding:.5em .8em;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
 .field.err{border-color:var(--bad)}
+.field.pin{letter-spacing:.5em;text-align:center;font-variant-numeric:tabular-nums}
+.errmsg{color:var(--bad);font-weight:600}
+.acct{font-family:var(--f-d);font-weight:700}
+.resume{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:var(--c-sc)}
+.resume .grow{flex:1;min-width:160px}
+button.pill{cursor:pointer;font-size:.9rem}
 /* report */
 .rep{display:flex;flex-direction:column;gap:6px}
 .rep-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 48px;gap:10px;align-items:center;font-size:.9rem}
@@ -768,11 +774,31 @@ const SUB=Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
 const STATIC_COUNT=SUBJECTS.reduce((n,s)=>n+s.chapters.reduce((m,c)=>m+c.qs.length,0),0);
 
 /* ================= SAVE ================= */
-const SAVE_KEY='kuisJuaraK1_v1';
+const SAVE_KEY='kuisJuaraK1_v1',PROF_KEY='kuisJuaraK1_profiles',SESS_KEY='kuisJuaraK1_session';
 const DEF=()=>({name:'',avatar:'🦁',xp:0,coins:20,stars:{},stats:{},stickers:[],badges:[],power:{fifty:3,heart:2},daily:{date:'',count:0,claimed:false},dailyDone:0,wrong:[],best:{},bossWins:{},grandWin:false,totalCorrect:0,totalAnswered:0,maxStreak:0,seen:{},played:{},games:0,fixed:0,sound:true,voice:true});
-function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s?Object.assign(DEF(),s):DEF()}catch(e){return DEF()}}
-let S=load();
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+/* Akun: nama unik + PIN. Progres disimpan di database artifact (lintas perangkat) bila tersedia,
+   dan selalu disalin ke browser ini sebagai cadangan. */
+let S=DEF(),ACC=null,DB=null,dbReady=false,cloudOK=false;
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const normU=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+async function hashPin(u,pin){const t=`kuisjuara:${u}:${pin}`;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}}
+function localProfiles(){return lsGet(PROF_KEY)||{}}
+function connectDB(){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;DB=v;dbReady=true;res(v)}};setTimeout(()=>fin(null),8000);let tries=0;(function tryUse(){if(window.claude&&typeof window.claude.use==='function'){window.claude.use('db').then(fin,()=>fin(null))}else if(tries++<15){setTimeout(tryUse,100)}else fin(null)})()})}
+const dbP=connectDB();
+async function fetchAccount(u){await dbP;let cloud=null,local=localProfiles()[u]||null;
+ if(DB){try{const snap=await DB.doc('players/'+u).get();if(snap.exists)cloud=snap.data;cloudOK=true}catch(e){cloudOK=false}}
+ if(cloud&&local)return (local.updated||0)>(cloud.updated||0)&&local.pin===cloud.pin?local:cloud;
+ return cloud||local}
+let saveTimer=null,saving=false,dirty=false;
+function save(){if(!ACC)return;S.updated=Date.now();const rec={u:ACC.u,pin:ACC.pin,updated:S.updated,data:S};const all=localProfiles();all[ACC.u]=rec;lsSet(PROF_KEY,all);dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,1200)}
+async function flush(){clearTimeout(saveTimer);if(!dirty||!ACC||!DB)return;if(saving){saveTimer=setTimeout(flush,800);return}saving=true;dirty=false;
+ try{await DB.doc('players/'+ACC.u).set({u:ACC.u,pin:ACC.pin,updated:S.updated,data:S});cloudOK=true;setSync('☁️ Tersimpan')}catch(e){cloudOK=false;dirty=true;setSync(e&&e.code==='not_granted'?'💾 Tersimpan di perangkat ini':'💾 Disimpan di perangkat, cloud belum terhubung')}
+ saving=false;if(dirty)saveTimer=setTimeout(flush,3000)}
+function setSync(t){const el=document.getElementById('sync');if(el)el.textContent=t}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+function startSession(u,pin,data){const old=lsGet(SAVE_KEY);if(old&&old.games&&data&&!data.games){data=Object.assign({},old,{name:data.name||old.name});try{localStorage.removeItem(SAVE_KEY)}catch(e){}}ACC={u,pin};S=Object.assign(DEF(),data||{});S.name=S.name||u;lsSet(SESS_KEY,{u,pin});save()}
+function logout(){flush();ACC=null;S=DEF();G=null;try{localStorage.removeItem(SESS_KEY)}catch(e){}go('login')}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function ensureDaily(){if(S.daily.date!==today())S.daily={date:today(),count:0,claimed:false}}
 const DAILY_GOAL=20;
@@ -834,7 +860,7 @@ function mixQs(subs,n){const out=[],seen=new Set();let g=0;while(out.length<n&&g
 /* ================= GAME ================= */
 let G=null,screen='home';
 const app=document.getElementById('app');
-function go(s,arg){screen=s;try{speechSynthesis.cancel()}catch(e){}if(G&&G.timer&&s!=='quiz'){clearInterval(G.timer)}({home:renderHome,subject:renderSubject,quiz:renderQuiz,shop:renderShop,badges:renderBadges,report:renderReport,onboard:renderOnboard})[s](arg);window.scrollTo(0,0)}
+function go(s,arg){screen=s;try{speechSynthesis.cancel()}catch(e){}if(G&&G.timer&&s!=='quiz'){clearInterval(G.timer)}({home:renderHome,subject:renderSubject,quiz:renderQuiz,shop:renderShop,badges:renderBadges,report:renderReport,onboard:renderOnboard,login:renderLogin})[s](arg);window.scrollTo(0,0)}
 function startGame(mode,o={}){let qs,sub=o.sid?SUB[o.sid]:null,ch=null,hearts=3;
  if(mode==='level'){ch=sub.chapters.find(c=>c.id===o.cid);qs=roundQs(sub,ch,10)}
  else if(mode==='boss')qs=mixQs([sub],15);
@@ -844,7 +870,7 @@ function startGame(mode,o={}){let qs,sub=o.sid?SUB[o.sid]:null,ch=null,hearts=3;
  if(!qs.length){toast('Belum ada soal di sini');return}
  const hp=mode==='boss'?11:mode==='grand'?15:0;
  G={mode,sub,ch,qs,i:0,hearts,maxHearts:hearts,correct:0,answered:0,streak:0,coins:0,xp:0,wrongs:[],locked:false,cut:[],bossHp:hp,bossMax:hp,time:60,timer:null,lvUp:0};
- qs.forEach(q=>S.played[q.sid]=true);
+ qs.forEach(q=>S.played[q.sid]=true);if(mode!=='blitz')saveCur();else save();
  if(mode==='blitz')G.timer=setInterval(()=>{G.time--;const b=document.querySelector('.bar.time i');if(b)b.style.width=Math.max(0,G.time/60*100)+'%';const tl=document.getElementById('tleft');if(tl)tl.textContent=Math.max(0,G.time);if(G.time<=0){clearInterval(G.timer);finish()}},1000);
  go('quiz')}
 function subjOfQ(q){return SUB[q.sid]}
@@ -876,10 +902,10 @@ function answer(i){if(G.locked)return;G.locked=true;const q=G.qs[G.i],ok=i===q.a
   if(G.mode==='review'){const k=q.q+'|'+q.v;const n=S.wrong.length;S.wrong=S.wrong.filter(w=>w.q+'|'+w.v!==k);if(S.wrong.length<n)S.fixed++}
   if(G.bossMax){G.bossHp--;sfx.hit()}
   sfx.ok()}
- else{G.streak=0;if(isFinite(G.hearts))G.hearts--;G.wrongs.push(q);const k=q.q+'|'+q.v;if(!S.wrong.some(w=>w.q+'|'+w.v===k)){S.wrong.push(q);if(S.wrong.length>60)S.wrong.shift()}if(G.mode==='blitz')G.time=Math.max(0,G.time-3);sfx.no()}
+ else{G.streak=0;if(isFinite(G.hearts))G.hearts--;G.wrongs.push(q);const k=q.q+'|'+q.v;if(!S.wrong.some(w=>w.q+'|'+w.v===k)){S.wrong.push(q);if(S.wrong.length>40)S.wrong.shift()}if(G.mode==='blitz')G.time=Math.max(0,G.time-3);sfx.no()}
  const after=lvInfo(S.xp).L;if(after>before){G.lvUp=after;setTimeout(()=>{sfx.win();toast(`⬆️ Naik ke Level ${after}!`)},300)}
  if(S.daily.count===DAILY_GOAL&&ok)setTimeout(()=>toast('📅 Misi harian selesai! Ambil hadiahmu di beranda.'),500);
- save();checkBadges(null).forEach((b,j)=>setTimeout(()=>{toast(`${b.i} Lencana baru: ${b.n}`);sfx.coin()},700+j*400));
+ if(G.mode!=='blitz')S.cur=serG();save();checkBadges(null).forEach((b,j)=>setTimeout(()=>{toast(`${b.i} Lencana baru: ${b.n}`);sfx.coin()},700+j*400));
  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('ok');if(j===i&&!ok)b.classList.add('no')});
  const bossEl=document.getElementById('boss');if(ok&&bossEl){bossEl.classList.add('hit');const bar=document.querySelector('.bar.hp i');if(bar)bar.style.width=G.bossHp/G.bossMax*100+'%'}
  const h=document.querySelector('.hearts');if(h&&isFinite(G.hearts))h.innerHTML='❤️'.repeat(Math.max(0,G.hearts))+'🤍'.repeat(Math.max(0,G.maxHearts-G.hearts));
@@ -890,6 +916,11 @@ function answer(i){if(G.locked)return;G.locked=true;const q=G.qs[G.i],ok=i===q.a
  const sh=document.createElement('div');sh.className='sheet'+(ok?'':' bad');sh.setAttribute('role','status');
  sh.innerHTML=`<div class="sheet-in"><div class="msg">${ok?'🎉 '+pick(praise)+(G.streak>=3?` 🔥x${G.streak}`:''):'💡 '+pick(sorry)}</div>${ok?(q.e?`<div class="exp">${esc(q.e)}</div>`:''):`<div class="exp">${q.lang==='id-ID'?'Jawaban yang benar':'The correct answer'}: ${corr}${q.e?'<br>'+esc(q.e):''}</div>`}<button class="btn big" data-a="next" style="--c:${ok?'var(--good)':'var(--bad)'}" id="nextBtn">${q.lang==='id-ID'?'Lanjut':'Next'} ➜</button></div>`;
  document.body.appendChild(sh);setTimeout(()=>{const nb=document.getElementById('nextBtn');if(nb)nb.focus({preventScroll:true})},50)}
+function serG(){if(!G||G.mode==='blitz'||G.done)return null;const o={};['mode','qs','i','hearts','maxHearts','correct','answered','streak','coins','xp','wrongs','bossHp','bossMax','lvUp'].forEach(k=>o[k]=G[k]);o.hearts=isFinite(G.hearts)?G.hearts:-1;o.maxHearts=isFinite(G.maxHearts)?G.maxHearts:-1;o.i=G.locked?G.i+1:G.i;o.sid=G.sub?G.sub.id:null;o.cid=G.ch?G.ch.id:null;o.at=Date.now();return o}
+function saveCur(){S.cur=serG();save()}
+function resumeGame(){const c=S.cur;if(!c)return;const sub=c.sid?SUB[c.sid]:null;G=Object.assign({},c,{sub,ch:sub&&c.cid?sub.chapters.find(x=>x.id===c.cid):null,hearts:c.hearts<0?Infinity:c.hearts,maxHearts:c.maxHearts<0?Infinity:c.maxHearts,locked:false,cut:[],time:60,timer:null,done:false});
+ const over=G.i>=G.qs.length||(isFinite(G.hearts)&&G.hearts<=0)||(G.bossMax&&G.bossHp<=0);if(over){finish();return}go('quiz')}
+function curLabel(c){const sub=c.sid?SUB[c.sid]:null,ch=sub&&c.cid?sub.chapters.find(x=>x.id===c.cid):null;return c.mode==='grand'?'Ujian Akhir: Naga Ujian':c.mode==='review'?'Ulangi Soal Salah':c.mode==='boss'?`Monster ${sub?sub.name:''}`:`${sub?sub.name:''} · ${ch?ch.name:''}`}
 function next(){document.querySelectorAll('.sheet').forEach(s=>s.remove());if(!G)return;G.locked=false;G.cut=[];G.i++;
  if(G.mode==='blitz'&&G.i>=G.qs.length-2)G.qs.push(...mixQs([G.sub],30));
  const over=G.i>=G.qs.length||(isFinite(G.hearts)&&G.hearts<=0)||(G.bossMax&&G.bossHp<=0)||(G.mode==='blitz'&&G.time<=0);
@@ -900,7 +931,7 @@ function finish(){if(!G||G.done)return;G.done=true;clearInterval(G.timer);docume
  if(m==='boss'||m==='grand'){r.win=G.bossHp<=0;if(r.win){r.bonus=m==='boss'?30:60;if(m==='boss')S.bossWins[G.sub.id]=true;else S.grandWin=true}}
  if(m==='blitz'){r.total=G.answered;if(G.correct>(S.best[G.sub.id]||0)){S.best[G.sub.id]=G.correct;r.record=true}r.bonus=Math.floor(G.correct/2)}
  if(m==='review')r.total=G.answered;
- S.coins+=r.bonus;S.games++;save();r.badges=checkBadges(r);r.lvUp=G.lvUp;renderResult(r)}
+ S.coins+=r.bonus;S.games++;if(m!=='blitz')S.cur=null;save();r.badges=checkBadges(r);r.lvUp=G.lvUp;renderResult(r)}
 function renderResult(r){screen='result';const sub=G.sub,good=r.win||r.stars>=2||(r.mode==='blitz'&&r.correct>=5)||(r.mode==='review'&&r.correct>=r.total/2);
  let big='💪',title='Ayo coba lagi!',line='Setiap latihan membuatmu makin pintar.';
  if(r.mode==='level'){if(r.stars===3){big='🏆';title='Luar biasa!'}else if(r.stars===2){big='🎉';title='Hebat!'}else if(r.stars===1){big='👍';title='Bagus!'}line=r.out?'Nyawamu habis. Pelajari jawaban di bawah, lalu coba lagi!':`Kamu menjawab ${r.correct} dari ${r.total} soal dengan benar.`}
@@ -922,9 +953,10 @@ function renderResult(r){screen='result';const sub=G.sub,good=r.win||r.stars>=2|
 /* ================= SCREENS ================= */
 function starStr(n){return `<span class="stars">${[0,1,2].map(i=>i<n?'<b>★</b>':'★').join('')}</span>`}
 function subjStars(s){return s.chapters.reduce((n,c)=>n+(S.stars[s.id+'.'+c.id]||0),0)}
-function renderHome(){if(!S.name){screen='onboard';return renderOnboard()}ensureDaily();const li=lvInfo(S.xp),d=S.daily;
- app.innerHTML=`<div class="card player"><div class="ava">${S.avatar}</div><div style="min-width:0"><div class="lv">Halo, ${esc(S.name)}!</div><div class="muted small">Level ${li.L} · ${titleOf(li.L)}</div><div class="xpbar" aria-label="XP"><i style="width:${li.cur/li.need*100}%"></i></div><div class="muted small">${li.cur}/${li.need} XP menuju level ${li.L+1}</div></div>
-  <div class="stack"><span class="pill">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}</span><div class="row"><button class="icon" data-a="tSound" aria-label="Suara efek">${S.sound?'🔔':'🔕'}</button><button class="icon" data-a="tVoice" aria-label="Bacakan soal otomatis">${S.voice?'🗣️':'🤐'}</button></div></div></div>
+function renderHome(){if(!ACC){screen='login';return renderLogin()}ensureDaily();const li=lvInfo(S.xp),d=S.daily;
+ app.innerHTML=`<div class="card player"><div class="ava">${S.avatar}</div><div style="min-width:0"><div class="lv">Halo, ${esc(S.name)}!</div><div class="small"><span class="acct">🔑 ${esc(ACC.u)}</span><br><span class="muted" id="sync">${DB?(cloudOK?'☁️ Tersimpan':'☁️ Menyimpan…'):'💾 Tersimpan di perangkat ini'}</span></div><div class="muted small">Level ${li.L} · ${titleOf(li.L)}</div><div class="xpbar" aria-label="XP"><i style="width:${li.cur/li.need*100}%"></i></div><div class="muted small">${li.cur}/${li.need} XP menuju level ${li.L+1}</div></div>
+  <div class="stack"><div class="row"><span class="pill">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}</span></div><div class="row"><button class="icon" data-a="tSound" aria-label="Suara efek">${S.sound?'🔔':'🔕'}</button><button class="icon" data-a="tVoice" aria-label="Bacakan soal otomatis">${S.voice?'🗣️':'🤐'}</button><button class="icon" data-a="logout" aria-label="Keluar akun">🚪</button></div></div></div>
+ ${S.cur?`<div class="card resume"><span style="font-size:2.2rem">⏸️</span><div class="grow"><h3>Lanjutkan kuis</h3><p class="muted small">${esc(curLabel(S.cur))} · soal ${Math.min(S.cur.i+1,S.cur.qs.length)} dari ${S.cur.qs.length}</p></div><button class="btn" data-a="resume" style="--c:var(--c-sc)">▶️ Lanjut</button></div>`:''}
  <div class="card mission"><span style="font-size:2.2rem">📅</span><div class="grow"><h3>Misi hari ini</h3><p class="muted small">Jawab benar ${DAILY_GOAL} soal → hadiah 50 koin</p><div class="xpbar"><i style="width:${Math.min(1,d.count/DAILY_GOAL)*100}%;background:var(--c-sc)"></i></div></div>
   ${d.claimed?'<span class="pill">✅ Selesai</span>':d.count>=DAILY_GOAL?'<button class="btn" data-a="claim" style="--c:var(--c-sc)">🎁 Ambil</button>':`<span class="pill">${d.count}/${DAILY_GOAL}</span>`}</div>
  <h2>Pilih pelajaran</h2>
@@ -961,13 +993,37 @@ function renderReport(){const weak=[];const blocks=SUBJECTS.map(s=>`<div class="
  <div class="tiles"><div class="tile"><b>${S.totalAnswered}</b><span>Soal dijawab</span></div><div class="tile"><b>${acc}%</b><span>Ketepatan</span></div><div class="tile"><b>${totalStars()}/${maxStars()}</b><span>Bintang</span></div></div>
  ${weak.length?`<div class="weak"><h3>Perlu diulang (di bawah 70%)</h3><p class="small">${weak.map(esc).join('<br>')}</p></div>`:`<p class="muted">Topik yang ketepatannya di bawah 70% (minimal 5 soal) akan muncul di sini.</p>`}
  ${blocks}
- <div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>Pengaturan</h3><p class="muted small">Progres tersimpan di browser perangkat ini saja.</p><div class="row"><button class="btn ghost" data-a="onboard">✏️ Ganti nama / avatar</button><button class="btn" data-a="reset" style="--c:var(--bad)">🗑️ Hapus semua progres</button></div></div>`}
+ <div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>Akun</h3><p class="small">Nama akun: <b>${esc(ACC.u)}</b></p><p class="muted small">${DB?'Progres tersimpan otomatis di cloud. Masuk dengan nama akun dan PIN yang sama di perangkat lain untuk melanjutkan.':'Progres tersimpan otomatis di browser perangkat ini. Buka dengan nama akun dan PIN yang sama di perangkat ini untuk melanjutkan.'}</p><div class="row"><button class="btn ghost" data-a="onboard">✏️ Ganti avatar</button><button class="btn ghost" data-a="logout">🚪 Keluar akun</button></div></div>`}
 let pendingAv=null;
-function renderOnboard(){pendingAv=S.avatar;app.innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:14px;text-align:center"><div style="font-size:3.5rem">🎒✨</div><h1>Kuis Juara Kelas 1</h1><p class="muted">Latihan seru untuk Sumatif Akhir Semester 1: Bahasa Indonesia, Pendidikan Pancasila, Science, dan Math.</p>
- <label for="nm" style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">Siapa namamu?</label><input id="nm" class="field" maxlength="14" autocomplete="off" placeholder="Tulis namamu" value="${esc(S.name)}">
+function renderOnboard(){if(!ACC)return renderLogin();pendingAv=S.avatar;app.innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:14px;text-align:center"><div style="font-size:3.5rem">🎒✨</div><h1>Halo, ${esc(ACC.u)}!</h1><p class="muted">Akunmu siap. Tulis nama panggilanmu dan pilih teman petualang.</p>
+ <label for="nm" style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">Nama panggilan</label><input id="nm" class="field" maxlength="14" autocomplete="off" placeholder="Tulis namamu" value="${esc(S.name)}">
  <div style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">Pilih teman petualangmu</div>
  <div class="avatars">${AVATARS.map(a=>`<button class="avbtn ${a===pendingAv?'sel':''}" data-a="av" data-v="${a}" aria-label="Avatar ${a}">${a}</button>`).join('')}</div>
- <button class="btn big" data-a="begin" style="--c:var(--c-sc)">🚀 Mulai Petualangan!</button></div>`}
+ <button class="btn big" data-a="begin" style="--c:var(--c-sc)">🚀 Simpan & Mulai</button></div>`}
+let loginBusy=false;
+function renderLogin(msg){screen='login';const ses=lsGet(SESS_KEY)||{},profs=Object.keys(localProfiles());
+ app.innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:14px;text-align:center"><div style="font-size:3.5rem">🎒🔑</div><h1>Kuis Juara Kelas 1</h1><p class="muted">Masuk dengan nama akunmu supaya bintang, koin, dan stikermu tersimpan. Belum punya akun? Tulis nama baru, akun langsung dibuat.</p>
+ <label for="lu" style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">Nama akun</label><input id="lu" class="field" maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="contoh: fayaaz" value="${esc(ses.u||'')}">
+ <label for="lp" style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">PIN rahasia (4 angka)</label><input id="lp" class="field pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="••••">
+ <p class="small ${msg?'errmsg':'muted'}" id="lmsg">${msg?esc(msg):'Huruf kecil dan angka saja, 3–16 karakter. Ingat PIN-nya, ya! Minta orang tua mencatatnya.'}</p>
+ <button class="btn big" data-a="login" style="--c:var(--c-sc)" ${loginBusy?'disabled':''}>🚀 Masuk</button>
+ ${profs.length?`<div class="small muted">Akun di perangkat ini: ${profs.map(u=>`<button class="pill" data-a="pickU" data-u="${esc(u)}">${esc(u)}</button>`).join(' ')}</div>`:''}
+ <p class="muted small">${dbReady?(DB?'☁️ Progres disimpan di cloud, bisa dilanjutkan di perangkat lain.':'💾 Progres disimpan di browser perangkat ini.'):'Menghubungkan penyimpanan…'}</p></div>`;
+ if(!dbReady)dbP.then(()=>{if(screen==='login'&&!loginBusy){const u=document.getElementById('lu').value,pv=document.getElementById('lp').value;renderLogin(msg);document.getElementById('lu').value=u;document.getElementById('lp').value=pv}})}
+async function doLogin(){if(loginBusy)return;const uEl=document.getElementById('lu'),pEl=document.getElementById('lp'),m=document.getElementById('lmsg'),u=normU(uEl.value),pin=pEl.value.trim();
+ const err=t=>{m.textContent=t;m.className='small errmsg';sfx.no()};
+ if(u.length<3){uEl.classList.add('err');return err('Nama akun minimal 3 huruf/angka.')}
+ if(!/^\d{4}$/.test(pin)){pEl.classList.add('err');return err('PIN harus 4 angka.')}
+ loginBusy=true;m.textContent='Memeriksa akun…';m.className='small muted';
+ try{const h=await hashPin(u,pin),acc=await fetchAccount(u);
+  if(acc){if(acc.pin!==h){loginBusy=false;pEl.value='';pEl.classList.add('err');return err(`PIN untuk akun “${u}” salah. Coba lagi.`)}
+   startSession(u,h,acc.data);loginBusy=false;sfx.win();toast(`👋 Selamat datang kembali, ${S.name}!`);go('home');return}
+  // akun baru: klaim nama agar tidak dipakai orang lain
+  if(DB){try{const ref=DB.doc('players/'+u),l=await ref.acquire({holder:h,ttlMs:5000});if(!l.acquired){loginBusy=false;return err('Nama itu sedang dipakai. Coba sebentar lagi atau pilih nama lain.')}const again=await ref.get();if(again.exists){loginBusy=false;return err(`Nama “${u}” sudah dipakai. Masukkan PIN-nya atau pilih nama lain.`)}}catch(e){}}
+  startSession(u,h,{name:u.charAt(0).toUpperCase()+u.slice(1)});await flush();loginBusy=false;sfx.win();toast(`🎉 Akun “${u}” berhasil dibuat!`);go('onboard')}
+ catch(e){loginBusy=false;err('Belum bisa masuk. Periksa internet lalu coba lagi.')}}
+async function autoLogin(){const ses=lsGet(SESS_KEY);if(!ses||!ses.u||!ses.pin){go('login');return}app.innerHTML='<div class="card" style="text-align:center"><div style="font-size:3rem">⏳</div><h2>Memuat progresmu…</h2></div>';
+ const acc=await fetchAccount(ses.u);if(acc&&acc.pin===ses.pin){ACC={u:ses.u,pin:ses.pin};S=Object.assign(DEF(),acc.data||{});go('home')}else{try{localStorage.removeItem(SESS_KEY)}catch(e){}go('login')}}
 function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card">${html}</div>`;m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.appendChild(m);return m}
 
 /* ================= ACTIONS ================= */
@@ -976,9 +1032,11 @@ const A={
  play:d=>startGame('level',d),boss:d=>startGame('boss',d),blitz:d=>startGame('blitz',d),grand:()=>startGame('grand'),
  review:()=>{if(!S.wrong.length){toast('Belum ada soal yang salah. Hebat! 🎉');return}startGame('review')},
  ans:d=>answer(+d.i),next:()=>next(),speak:()=>{if(G)sayQ(G.qs[G.i])},
- quit:()=>{const m=modal(`<div style="font-size:2.5rem">🤔</div><h2>Keluar dari kuis?</h2><p class="muted">Koin dan XP yang sudah didapat tetap tersimpan.</p><div class="row" style="justify-content:center"><button class="btn ghost" data-a="closeM">Lanjut main</button><button class="btn" data-a="doQuit" style="--c:var(--bad)">Keluar</button></div>`)},
+ quit:()=>{const blitz=G&&G.mode==='blitz';modal(`<div style="font-size:2.5rem">⏸️</div><h2>${blitz?'Keluar dari tantangan?':'Istirahat dulu?'}</h2><p class="muted">${blitz?'Koin dan XP yang sudah didapat tetap tersimpan.':'Kuismu disimpan. Kamu bisa melanjutkannya nanti dari beranda, tanpa mengulang dari awal.'}</p><div class="row" style="justify-content:center"><button class="btn ghost" data-a="closeM">Lanjut main</button><button class="btn" data-a="doQuit" style="--c:var(--c-ma)">${blitz?'Keluar':'💾 Simpan & keluar'}</button></div>`)},
  closeM:(d,b)=>b.closest('.modal').remove(),
- doQuit:(d,b)=>{b.closest('.modal').remove();document.querySelectorAll('.sheet').forEach(s=>s.remove());const sid=G&&G.sub?G.sub.id:null;if(G)clearInterval(G.timer);G=null;sid?go('subject',sid):go('home')},
+ doQuit:(d,b)=>{b.closest('.modal').remove();document.querySelectorAll('.sheet').forEach(s=>s.remove());if(G){clearInterval(G.timer);if(G.mode!=='blitz')S.cur=serG();save();flush()}G=null;go('home')},
+ resume:()=>resumeGame(),login:()=>doLogin(),logout:()=>logout(),
+ pickU:d=>{document.getElementById('lu').value=d.u;const p=document.getElementById('lp');p.value='';p.focus()},
  p50:()=>{const q=G.qs[G.i];if(G.locked||G.cut.length||S.power.fifty<1||q.tf)return;const wr=shuffle(q.opts.map((_,i)=>i).filter(i=>i!==q.ans));G.cut=wr.slice(0,q.opts.length-2);S.power.fifty--;save();sfx.tap();renderQuiz()},
  pheart:()=>{if(S.power.heart<1||!isFinite(G.hearts)||G.hearts>=G.maxHearts+2)return;S.power.heart--;G.hearts++;if(G.hearts>G.maxHearts)G.maxHearts=G.hearts;save();sfx.coin();if(!G.locked)renderQuiz();else{const h=document.querySelector('.hearts');if(h)h.innerHTML='❤️'.repeat(G.hearts)+'🤍'.repeat(G.maxHearts-G.hearts)}},
  claim:()=>{ensureDaily();if(S.daily.claimed||S.daily.count<DAILY_GOAL)return;S.daily.claimed=true;S.dailyDone++;S.coins+=50;save();sfx.win();confetti(80);toast('🎁 +50 koin!');checkBadges(null).forEach(b=>toast(`${b.i} Lencana baru: ${b.n}`));go('home')},
@@ -987,14 +1045,12 @@ const A={
  tSound:()=>{S.sound=!S.sound;save();sfx.tap();go('home')},
  tVoice:()=>{S.voice=!S.voice;save();toast(S.voice?'🗣️ Soal akan dibacakan':'🤐 Soal tidak dibacakan');go('home')},
  av:(d,b)=>{pendingAv=d.v;document.querySelectorAll('.avbtn').forEach(x=>x.classList.toggle('sel',x===b));sfx.tap()},
- begin:()=>{const el=document.getElementById('nm'),v=el.value.trim();if(!v){el.classList.add('err');el.focus();toast('Tulis namamu dulu, ya!');return}S.name=v;S.avatar=pendingAv||S.avatar;save();sfx.win();go('home')},
- reset:()=>{modal(`<div style="font-size:2.5rem">⚠️</div><h2>Hapus semua progres?</h2><p class="muted">Bintang, koin, stiker, dan lencana akan hilang.</p><div class="row" style="justify-content:center"><button class="btn ghost" data-a="closeM">Batal</button><button class="btn" data-a="doReset" style="--c:var(--bad)">Hapus</button></div>`)},
- doReset:(d,b)=>{b.closest('.modal').remove();const keep={sound:S.sound,voice:S.voice};S=Object.assign(DEF(),keep);save();go('onboard')},
+ begin:()=>{const el=document.getElementById('nm'),v=el.value.trim();if(!v){el.classList.add('err');el.focus();toast('Tulis namamu dulu, ya!');return}S.name=v;S.avatar=pendingAv||S.avatar;save();flush();sfx.win();go('home')},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset,b)}});
-document.addEventListener('keydown',e=>{if(screen==='onboard'&&e.key==='Enter'&&e.target.id==='nm'){A.begin();return}if(screen!=='quiz'||!G||document.querySelector('.modal'))return;if(!G.locked&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(i<G.qs[G.i].opts.length&&!G.cut.includes(i))answer(i)}else if(G.locked&&e.key==='Enter'&&document.querySelector('.sheet')){e.preventDefault();next()}});
+document.addEventListener('keydown',e=>{if(screen==='onboard'&&e.key==='Enter'&&e.target.id==='nm'){A.begin();return}if(screen==='login'&&e.key==='Enter'&&(e.target.id==='lu'||e.target.id==='lp')){e.preventDefault();doLogin();return}if(screen!=='quiz'||!G||document.querySelector('.modal'))return;if(!G.locked&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(i<G.qs[G.i].opts.length&&!G.cut.includes(i))answer(i)}else if(G.locked&&e.key==='Enter'&&document.querySelector('.sheet')){e.preventDefault();next()}});
 try{speechSynthesis.getVoices()}catch(e){}
-go('home');
+autoLogin();
 </script>
 
 </body></html>
