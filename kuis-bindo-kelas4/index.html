@@ -1,0 +1,776 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis Bahasa Indonesia Kelas 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column on squared exercise-book paper; each subject owns a colour, chunky press-able buttons. */
+:root{
+  --bg:#EDF4FA; --grid:rgba(46,107,224,.09); --card:#FFFFFF; --card2:#F2F6FB; --ink:#1C2A39; --muted:#58697B; --line:#D3E0EC;
+  --c-bi:#E85A2C; --c-pp:#CF2C48; --c-sc:#178F4D; --c-ma:#2E6BE0; --gold:#F2B000; --good:#148F4A; --bad:#D33640;
+  --good-bg:#DDF5E7; --bad-bg:#FCE3E5; --sh:#FFC94D; --on:#FFFFFF; --veil:rgba(28,42,57,.45);
+  --f-d:'Baloo 2','Trebuchet MS',system-ui,sans-serif; --f-b:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1C2A; --grid:rgba(120,170,230,.07); --card:#182A3C; --card2:#203549; --ink:#EAF1F8; --muted:#9DB0C3; --line:#2B435A;
+  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
+  --good-bg:#16382A; --bad-bg:#43202A; --sh:#E7A92A; --on:#FFFFFF; --veil:rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1C2A; --grid:rgba(120,170,230,.07); --card:#182A3C; --card2:#203549; --ink:#EAF1F8; --muted:#9DB0C3; --line:#2B435A;
+  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
+  --good-bg:#16382A; --bad-bg:#43202A; --sh:#E7A92A; --on:#FFFFFF; --veil:rgba(0,0,0,.6); color-scheme:dark}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.45;min-height:100%}
+#app{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 140px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-d);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.2rem}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{--c:var(--c-ma);font-family:var(--f-d);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:.6em 1.1em;background:var(--c);color:var(--on);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 62%,#000);cursor:pointer;transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:.4em;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 62%,#000)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.big{font-size:1.35rem;padding:.7em 1.3em;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.pill{display:inline-flex;align-items:center;gap:.35em;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:.2em .75em;font-family:var(--f-d);font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.icon{width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 var(--line);flex:none}
+.icon:active{transform:translateY(2px);box-shadow:none}
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar .grow{flex:1;min-width:0}
+/* player card */
+.player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center}
+.ava{width:68px;height:68px;border-radius:50%;background:var(--card2);border:3px solid var(--gold);display:grid;place-items:center;font-size:2.4rem}
+.lv{font-family:var(--f-d);font-weight:800;font-size:1.35rem;line-height:1.1}
+.xpbar{height:14px;border-radius:99px;background:var(--card2);border:2px solid var(--line);overflow:hidden;margin-top:6px}
+.xpbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .5s}
+.stack{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.mission{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mission .grow{flex:1;min-width:180px}
+/* subjects */
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.subj{--c:var(--c-ma);background:var(--c);color:var(--on);border:0;border-radius:22px;padding:16px 14px;text-align:left;cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,#000);display:flex;flex-direction:column;gap:4px;min-height:150px;position:relative;overflow:hidden;transition:transform .08s}
+.subj:active{transform:translateY(3px)}
+.subj .ic{font-size:2.4rem;line-height:1}
+.subj .nm{font-family:var(--f-d);font-weight:800;font-size:1.3rem;line-height:1.1}
+.subj .meta{font-size:.85rem;opacity:.92;margin-top:auto}
+.subj .bossmark{position:absolute;right:10px;top:8px;font-size:1.3rem}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tool{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--f-d);font-weight:700;font-size:.95rem;line-height:1.1;text-align:center;box-shadow:0 4px 0 var(--line);position:relative}
+.tool:active{transform:translateY(2px);box-shadow:none}
+.tool .ic{font-size:1.8rem}
+.badge-n{position:absolute;top:-6px;right:-4px;background:var(--bad);color:var(--on);border-radius:99px;font-size:.75rem;padding:1px 7px;font-family:var(--f-b)}
+.grand{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border:0}
+.grand .ic{font-size:3rem}
+.grand .btn{--c:var(--gold);color:#1C2A39}
+@media (max-width:520px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:1.7rem}}
+/* subject page */
+.hero{--c:var(--c-ma);background:var(--c);color:var(--on);border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center}
+.hero .ic{font-size:3rem}
+.hero .src{font-size:.85rem;opacity:.9}
+.grp{font-family:var(--f-d);font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;margin-top:4px}
+.path{display:flex;flex-direction:column;gap:12px;position:relative}
+.path::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:4px dashed var(--line)}
+.lvl{--c:var(--c-ma);display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px 10px 8px;cursor:pointer;text-align:left;position:relative;box-shadow:0 4px 0 var(--line)}
+.lvl:active{transform:translateY(2px);box-shadow:none}
+.node{width:48px;height:48px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:1.3rem;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.lvl .t{font-family:var(--f-d);font-weight:800;font-size:1.15rem;line-height:1.15}
+.lvl .s{font-size:.82rem;color:var(--muted)}
+.lvl>div{min-width:0}
+.stars{color:var(--line);font-size:1.2rem;letter-spacing:1px;white-space:nowrap}
+.stars b{color:var(--gold);font-weight:400}
+.challenges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.challenges{grid-template-columns:1fr}}
+.chal{display:flex;flex-direction:column;gap:8px}
+.chal .ic{font-size:2.4rem}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:18px;border-radius:99px;background:var(--card);border:2px solid var(--line);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--c,var(--c-ma));border-radius:99px;transition:width .4s}
+.bar.hp i{background:var(--bad)}
+.bar.time i{background:var(--gold);transition:width 1s linear}
+.hearts{font-size:1.25rem;white-space:nowrap}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{--c:var(--c-ma);background:var(--c);color:var(--on);font-family:var(--f-d);font-weight:700;border-radius:99px;padding:.15em .8em;font-size:.95rem}
+.combo{font-family:var(--f-d);font-weight:800;color:var(--bad);font-size:1.15rem}
+.combo.pop{animation:pop .35s}
+.boss{display:flex;align-items:center;gap:10px}
+.boss .be{font-size:2.6rem}
+.boss.hit .be{animation:shake .4s}
+.qcard{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qtext{font-family:var(--f-d);font-weight:700;font-size:1.55rem;line-height:1.25;white-space:pre-line;flex:1;min-width:0;overflow-wrap:anywhere}
+.qtext.long{font-size:1.25rem}
+.tflabel{font-family:var(--f-d);color:var(--muted);font-weight:700}
+.speak{flex:none}
+.vis{text-align:center;font-size:3.4rem;line-height:1.2;overflow-wrap:anywhere}
+.vis:empty{display:none}
+.svg{width:min(210px,62vw);height:auto;max-width:100%;display:inline-block;vertical-align:middle}
+.opts{display:grid;grid-template-columns:1fr;gap:12px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 14px;font-family:var(--f-d);font-weight:700;font-size:1.3rem;line-height:1.2;min-height:66px;cursor:pointer;box-shadow:0 5px 0 var(--line);color:var(--ink);transition:transform .08s;display:flex;align-items:center;justify-content:center;gap:.4em;text-align:center;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--c,var(--c-ma))}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.opt .svg{width:min(130px,34vw)}
+.opt.ok{background:var(--good-bg);border-color:var(--good);box-shadow:0 5px 0 var(--good);animation:pop .3s}
+.opt.no{background:var(--bad-bg);border-color:var(--bad);box-shadow:0 5px 0 var(--bad);animation:shake .4s}
+.opt.gone{opacity:.2;pointer-events:none}
+.opt[disabled]{cursor:default}
+.powers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pw{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:.35em .8em;font-family:var(--f-d);font-weight:700;cursor:pointer}
+.pw[disabled]{opacity:.4;cursor:not-allowed}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;border-top:4px solid var(--good);background:var(--good-bg);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:up .25s ease-out}
+.sheet.bad{border-color:var(--bad);background:var(--bad-bg)}
+.sheet-in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.sheet .msg{font-family:var(--f-d);font-weight:800;font-size:1.6rem;color:var(--good)}
+.sheet.bad .msg{color:var(--bad)}
+.sheet .exp{font-size:1rem}
+.sheet .exp .svg{width:90px}
+/* visual helpers */
+.tf{display:inline-grid;grid-template-columns:repeat(5,34px);gap:6px;padding:8px;border:3px solid var(--ink);border-radius:10px;background:var(--card)}
+.tf span{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line)}
+.tf span.on{background:var(--c-bi);border:0}
+.emo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:2.2rem}
+.emo span.x{opacity:.35;position:relative}
+.emo span.x::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;border-top:4px solid var(--bad);transform:rotate(-35deg)}
+.addv{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.addv b{font-family:var(--f-d);font-size:2.2rem}
+.seq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.seq span{min-width:54px;padding:6px 8px;border:3px solid var(--line);border-radius:14px;font-family:var(--f-d);font-weight:800;font-size:1.7rem;background:var(--card2);font-variant-numeric:tabular-nums}
+.seq span.q{border-color:var(--gold);color:var(--gold);border-style:dashed}
+.race{display:flex;align-items:center;justify-content:center;gap:6px;font-size:2.4rem;flex-wrap:wrap}
+.race small{display:block;font-size:.8rem;font-family:var(--f-d);color:var(--muted)}
+.dots{display:inline-grid;grid-template-rows:repeat(2,24px);grid-auto-flow:column;gap:6px;padding:8px}
+.dots span{width:24px;height:24px;border-radius:50%;background:var(--c-ma)}
+.coins{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center}
+.coin{width:62px;height:62px}
+.cal{display:inline-block;border:3px solid var(--ink);border-radius:12px;overflow:hidden;font-family:var(--f-d);font-size:1.4rem;background:var(--card)}
+.cal b{display:block;background:var(--c-pp);color:var(--on);font-size:.9rem;padding:2px 14px}
+.cal span{display:block;padding:6px 16px;font-weight:800}
+.stmts{text-align:left;font-size:1rem;line-height:1.45;display:flex;flex-direction:column;gap:6px;margin-top:10px;font-family:var(--f-b)}
+.stmts b{color:var(--c-ma)}
+.story{white-space:pre-line;font-size:1.05rem;line-height:1.5;text-align:left;background:var(--card2);border-radius:14px;padding:12px 14px;font-family:var(--f-b);font-weight:500}
+/* results */
+.res{text-align:center;align-items:center}
+.res .bigE{font-size:4.5rem;line-height:1;animation:pop .6s}
+.bigstars{font-size:3rem;color:var(--line);letter-spacing:4px}
+.bigstars b{color:var(--gold);font-weight:400;display:inline-block;animation:pop .5s backwards}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px}
+.tile b{display:block;font-family:var(--f-d);font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:.8rem;color:var(--muted)}
+.newb{display:flex;flex-direction:column;gap:8px;width:100%}
+.newb>div{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:10px;display:flex;gap:10px;align-items:center;text-align:left}
+.newb>div>span{font-size:2rem}
+.recap{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px}
+.recap>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.recap .a{color:var(--good);font-weight:600}
+.recap .svg{width:70px}
+/* shop & badges */
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:var(--f-d);font-weight:700;box-shadow:0 4px 0 var(--line);text-align:center}
+.item .ic{font-size:2.4rem;line-height:1.1}
+.item.own{border-color:var(--gold);cursor:default}
+.item.lock .ic{filter:grayscale(1);opacity:.35}
+.item small{font-family:var(--f-b);font-weight:400;color:var(--muted);font-size:.75rem;line-height:1.2}
+.avatars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.avbtn{font-size:2rem;aspect-ratio:1;border-radius:16px;border:3px solid var(--line);background:var(--card);cursor:pointer;max-width:100%}
+.avbtn.sel{border-color:var(--gold);background:var(--card2);transform:scale(1.06)}
+@media (max-width:420px){.avatars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.field{width:100%;font:600 1.3rem var(--f-d);padding:.5em .8em;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.field.err{border-color:var(--bad)}
+.field.pin{letter-spacing:.5em;text-align:center;font-variant-numeric:tabular-nums}
+.errmsg{color:var(--bad);font-weight:600}
+.acct{font-family:var(--f-d);font-weight:700}
+.resume{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:var(--c-sc)}
+.resume .grow{flex:1;min-width:160px}
+button.pill{cursor:pointer;font-size:.9rem}
+/* report */
+.rep{display:flex;flex-direction:column;gap:6px}
+.rep-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 48px;gap:10px;align-items:center;font-size:.9rem}
+.rep-row .b{height:12px;border-radius:99px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.rep-row .b i{display:block;height:100%}
+.rep-row .pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.weak{background:var(--bad-bg);border:2px solid var(--bad);border-radius:16px;padding:12px}
+/* modal, toast, fx */
+.modal{position:fixed;inset:0;background:var(--veil);display:grid;place-items:center;z-index:40;padding:16px}
+.modal .card{max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;animation:pop .3s}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast{background:var(--ink);color:var(--bg);font-family:var(--f-d);font-weight:700;font-size:1.05rem;padding:.5em 1em;border-radius:14px;animation:drop .3s;box-shadow:0 6px 20px var(--veil)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app"></div>
+<div id="toast" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+/* ================= HELPERS ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const B=(q,t,e,v)=>[q,t?["Benar","Salah"]:["Salah","Benar"],e,v];
+const TF=(q,t,e,v)=>[q,t?["True","False"]:["False","True"],e,v];
+function wrongN(c,k=2,sp=3,min=0,max=999){const s=new Set();let g=0;while(s.size<k&&g++<300){const v=c+R(-sp,sp);if(v!==c&&v>=min&&v<=max)s.add(v)}let d=1;while(s.size<k&&d<50){if(c+d<=max)s.add(c+d);if(s.size<k&&c-d>=min)s.add(c-d);d++}return [...s].slice(0,k)}
+const numQ=(q,c,v,e,sp=3,min=0,max=999,k=2)=>({q,o:[c,...wrongN(c,k,sp,min,max)].map(String),v,e});
+const others=(c,list,k=2)=>[c,...shuffle(list.filter(x=>x!==c)).slice(0,k)];
+const emoRow=(e,n,x=0)=>`<div class="emo">${Array.from({length:n},(_,i)=>`<span class="${i>=n-x?'x':''}">${e}</span>`).join('')}</div>`;
+const seq=a=>`<div class="seq">${a.map(x=>x==='?'?'<span class="q">?</span>':`<span>${x}</span>`).join('')}</div>`;
+const tenFrame=n=>`<div class="tf">${Array.from({length:10},(_,i)=>`<span class="${i<n?'on':''}"></span>`).join('')}</div>`;
+const story=t=>`<div class="story">📜 ${t}</div>`;
+const svgWrap=(inner,w=100,h=100)=>`<svg class="svg" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const ST='stroke:var(--ink);stroke-width:3;stroke-linejoin:round';
+function shape2d(n,fill='var(--sh)'){const s=`style="fill:${fill};${ST}"`;return {circle:`<circle cx="50" cy="50" r="40" ${s}/>`,square:`<rect x="14" y="14" width="72" height="72" ${s}/>`,rectangle:`<rect x="4" y="27" width="92" height="46" ${s}/>`,triangle:`<polygon points="50,10 92,88 8,88" ${s}/>`}[n]}
+function house(part){const f=p=>`style="fill:${p===part?'var(--gold)':'var(--card2)'};${ST}"`;return svgWrap(`<polygon points="8,50 60,8 112,50" ${f('roof')}/><rect x="20" y="50" width="80" height="62" style="fill:var(--card);${ST}"/><rect x="50" y="78" width="20" height="34" ${f('door')}/><rect x="28" y="60" width="16" height="16" ${f('window')}/><circle cx="84" cy="68" r="9" ${f('round')}/>`,120,116)}
+function clock(h,half){let s=`<circle cx="50" cy="50" r="46" style="fill:var(--card);${ST}"/>`;for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${(50+35*Math.sin(a)).toFixed(1)}" y="${(54-35*Math.cos(a)).toFixed(1)}" text-anchor="middle" style="font:700 11px var(--f-b);fill:var(--ink)">${i}</text>`}const ha=((h%12)+(half?.5:0))*Math.PI/6,ma=half?Math.PI:0;s+=`<line x1="50" y1="50" x2="${(50+21*Math.sin(ha)).toFixed(1)}" y2="${(50-21*Math.cos(ha)).toFixed(1)}" style="stroke:var(--ink);stroke-width:5;stroke-linecap:round"/><line x1="50" y1="50" x2="${(50+32*Math.sin(ma)).toFixed(1)}" y2="${(50-32*Math.cos(ma)).toFixed(1)}" style="stroke:var(--c-bi);stroke-width:3.5;stroke-linecap:round"/><circle cx="50" cy="50" r="3.5" style="fill:var(--ink)"/>`;return svgWrap(s)}
+function fracRectW(ws,k){let s='',x=5;ws.forEach((w,i)=>{s+=`<rect x="${x}" y="22" width="${w}" height="56" style="fill:${i<k?'var(--sh)':'var(--card)'};stroke:var(--ink);stroke-width:2.5"/>`;x+=w});return svgWrap(s)}
+const fracRect=(n,k)=>fracRectW(Array(n).fill(90/n),k);
+function fracCircle(n,k){if(n===1)return svgWrap(`<circle cx="50" cy="50" r="40" style="fill:${k?'var(--sh)':'var(--card)'};stroke:var(--ink);stroke-width:2.5"/>`);let s='';for(let i=0;i<n;i++){const a0=i*2*Math.PI/n,a1=(i+1)*2*Math.PI/n;const p=(a)=>`${(50+40*Math.sin(a)).toFixed(1)} ${(50-40*Math.cos(a)).toFixed(1)}`;s+=`<path d="M50 50 L${p(a0)} A40 40 0 0 1 ${p(a1)} Z" style="fill:${i<k?'var(--sh)':'var(--card)'};stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round"/>`}return svgWrap(s)}
+const COIN={1:['#C77A3A',26],2:['#C77A3A',29],5:['#BFC6CF',32],10:['#E9B92E',35]};
+const coin=v=>`<svg class="coin" viewBox="0 0 76 76" role="img" aria-label="${v} cents"><circle cx="38" cy="38" r="${COIN[v][1]}" style="fill:${COIN[v][0]};stroke:#5a4320;stroke-width:3"/><circle cx="38" cy="38" r="${COIN[v][1]-6}" style="fill:none;stroke:#5a4320;stroke-width:1.5;stroke-dasharray:3 3"/><text x="38" y="45" text-anchor="middle" style="font:800 20px var(--f-d);fill:#2a1d0c">${v}c</text></svg>`;
+const coinRow=vs=>`<div class="coins">${vs.map(coin).join('')}</div>`;
+const dots=n=>`<div class="dots">${'<span></span>'.repeat(n)}</div>`;
+const cal=(top,txt)=>`<div class="cal"><b>${top}</b><span>${txt}</span></div>`;
+
+/* ================= BANK SOAL: BAHASA INDONESIA KELAS 4 ================= */
+/* Sumber: Bank Soal Bahasa Indonesia Kelas 4 SD/MI — Master V4 (adaptasi Smart Book Bahasa Indonesia 4). */
+const P=(q,ans,labels,e,v)=>({q,o:[ans,...labels.filter(x=>x!==ans)],fixed:labels.slice(),e,v});
+const COMBOS=["A saja","B saja","C saja","A dan B","A dan C","B dan C","A, B, dan C"];
+const stm=items=>`<div class="stmts">${items.map((t,i)=>`<div><b>${'ABCD'[i]}.</b> ${t}</div>`).join('')}</div>`;
+function MS(q,items,ok,e,v){const c=ok.length===1?ok+' saja':ok.length===3?'A, B, dan C':ok.split('').join(' dan ');return {q:q+'\n(Pilih jawaban yang berisi semua pilihan benar.)',o:[c,...shuffle(COMBOS.filter(x=>x!==c)).slice(0,3)],e,v:(v||'')+stm(items)}}
+function SEQ(q,items,ok,wr,e,v){return {q,o:[ok,...wr],e,v:(v||'')+stm(items)}}
+
+const T_R=story("Ayah bertanya kepada kedua anaknya tentang hal yang mereka pelajari hari ini. Anak perempuan bercerita bahwa ia belajar untuk tidak meremehkan orang lain dari cerita Kelinci dan Kura-kura. Anak laki-laki mengatakan bahwa kartun yang ditonton mengajarkannya untuk bekerja keras.");
+const T_S=story("Di sebuah hutan, Kelinci menantang Kura-kura berlomba lari. Kelinci merasa yakin akan menang karena ia dapat berlari lebih cepat. Di tengah perlombaan, Kelinci berhenti untuk tidur. Sementara itu, Kura-kura berjalan perlahan tanpa berhenti. Ketika Kelinci bangun, Kura-kura hampir sampai di garis akhir. Kura-kura akhirnya menang. Kelinci menyesali sikapnya yang meremehkan Kura-kura.");
+const T_T=story("Senin pagi, Rani melihat tanaman di depan kelas mulai layu. Tanaman itu tidak disiram selama akhir pekan. Rani mengajak Bima untuk menyiram tanaman bersama. Setelah itu, mereka membuat jadwal piket agar tanaman selalu dirawat. Beberapa hari kemudian, tanaman tampak lebih segar.");
+const T_U=story("Tom, Jia, dan Brian bermain sepak bola. Ketika Tom mengoper bola kepada Brian, bola melambung terlalu tinggi dan menghantam pot bunga milik Ibu Jia hingga pecah. Mereka takut Ibu Jia akan marah. Tom akhirnya mengakui perbuatannya dan meminta maaf. Ibu Jia pun memaafkan Tom.");
+const T_V=story("🖼️ Gambar: Seorang anak bernama Willi berada di dekat batang pohon bersama seekor kucing putih. Willi hendak membantu kucing itu turun dari pohon.");
+const T_W=story("Mia suka berenang dan ingin memenangkan lomba. Ia berlatih setiap hari bersama ayahnya. Ketika mengikuti lomba, Mia belum berhasil menang. Ia sedih dan menyendiri di kamar setelah pulang. Ayah menghiburnya dan mengatakan bahwa kesempatan lain akan datang. Mia bertekad berlatih lebih keras. Ayah menyuruhnya beristirahat agar esok kembali bersemangat dan berjanji membantu Mia memperbaiki catatan waktu renangnya.");
+const T_X=story("🖼️ Gambar: Helen berada di balik selimut dalam suasana gelap pada malam hari. Ia tampak ketakutan ketika terdengar bunyi “Krrkk Krrkk” dari arah jendela.");
+const T_Y=story("Timmy ingin memelihara kelinci, lalu Kak Vio mengabulkan keinginannya. Timmy senang, tetapi ia lupa memberi makan kelincinya hingga hewan itu sakit dan harus dirawat di klinik hewan beberapa hari. Timmy meminta maaf. Kak Vio menjelaskan bahwa memiliki sesuatu berarti bertanggung jawab menjaganya. Timmy berjanji akan merawat kelinci dengan baik. Ia belajar dari buku dan video tentang pemeliharaan kelinci.");
+const T_Z=story("Aulia dan Betty adalah teman dekat. Suatu hari Betty tidak sengaja merusak boneka kesayangan Aulia. Selama dua hari Aulia tidak menghiraukan Betty. Sepulang sekolah, Betty meminta maaf dan memberikan boneka beruang merah muda sebagai pengganti. Ketika perut boneka ditekan, terdengar suara yang menyatakan kasih sayang Betty kepada Aulia. Aulia senang, memaafkan Betty, dan meminta maaf karena telah mendiamkannya. Mereka kembali berteman dengan lebih erat.");
+const T_AA=story("Pada hari Senin, sekolah mengadakan festival budaya. Aga dari Jawa Barat membawa angklung, Nami membuat origami dari Jepang, dan Nana memperlihatkan hanbok dari Korea. Noah dari Irlandia datang tanpa membawa benda yang terlihat jelas. Nana bertanya apakah negara Noah tidak mempunyai kebudayaan tertentu. Aga mengingatkan bahwa setiap negara mempunyai budayanya sendiri. Noah lalu menunjukkan tarian berirama menggunakan sepatu khusus (Tap Dance). Teman-temannya kagum. Aga memainkan angklung untuk mengiringi tarian Noah. Mereka menyadari bahwa setiap negara memiliki budaya yang unik dan menarik.");
+
+const BAB1A=[
+["Bacalah teks. Siapa yang bertanya kepada kedua anak tentang pelajaran hari ini?",["Ayah","Guru","Teman","Kakek"],"Ayah yang mengawali percakapan.",T_R],
+["Bacalah teks. Pesan cerita Kelinci dan Kura-kura yang disebut anak perempuan adalah ....",["Jangan meremehkan orang lain.","Selalu berlari paling cepat.","Jangan membaca buku.","Jangan bermain bersama teman."],"Anak perempuan belajar untuk tidak meremehkan orang lain.",T_R],
+["Bacalah teks. Apa pelajaran yang diperoleh anak laki-laki dari kartun?",["Bekerja keras.","Bermalas-malasan.","Mengejek teman.","Menghindari tugas."],"Kartun mengajarkannya bekerja keras.",T_R],
+["Bacalah cerita. Di manakah cerita tersebut berlangsung?",["Hutan","Pasar","Sekolah","Pantai"],"Latar tempat disebut di awal: di sebuah hutan.",T_S],
+["Bacalah cerita. Watak Kelinci pada awal cerita adalah ....",["Sombong","Rendah hati","Pemalu","Dermawan"],"Kelinci terlalu yakin dan meremehkan Kura-kura.",T_S],
+["Bacalah cerita. Watak Kura-kura yang ditunjukkan dalam cerita adalah ....",["Tekun dan pantang menyerah","Mudah menyerah","Pemarah","Ceroboh"],"Kura-kura terus berjalan tanpa berhenti sampai garis akhir.",T_S],
+["Bacalah cerita. Mengapa Kelinci kalah dalam perlombaan?",["Ia berhenti untuk tidur dan meremehkan lawannya.","Ia tidak mengenal garis akhir.","Kura-kura menghalangi jalannya.","Perlombaan dibatalkan."],"Kelinci tidur di tengah perlombaan sehingga tertinggal.",T_S],
+SEQ("Bacalah cerita. Susunan peristiwa yang sesuai urutan cerita adalah ....",["Kura-kura menang.","Kelinci menantang Kura-kura.","Kelinci tertidur.","Kelinci menyesali sikapnya."],"B – C – A – D",["C – B – A – D","B – A – C – D","B – C – D – A"],"Tantangan → Kelinci tertidur → Kura-kura menang → Kelinci menyesal.",T_S),
+["Bacalah cerita. Apa permasalahan dalam cerita?",["Tanaman mulai layu karena tidak disiram.","Rani tidak membawa buku.","Bima terlambat datang.","Jadwal pelajaran hilang."],"Tanaman layu karena tidak disiram selama akhir pekan.",T_T],
+["Bacalah cerita. Bagaimana Rani dan Bima menyelesaikan masalah?",["Menyiram tanaman dan membuat jadwal piket.","Memindahkan tanaman tanpa merawatnya.","Membuang tanaman.","Menunggu tanaman layu seluruhnya."],"Mereka menyiram tanaman lalu membuat jadwal piket.",T_T],
+["Bacalah cerita. Pesan yang paling sesuai dengan cerita adalah ....",["Kita perlu bekerja sama dan bertanggung jawab merawat lingkungan.","Tanaman hanya boleh disiram hari Senin.","Tugas kelas harus dikerjakan sendiri.","Kita tidak perlu merawat tanaman."],"Cerita mengajarkan kerja sama dan tanggung jawab.",T_T],
+["Pelaku dalam cerita disebut ....",["tokoh","latar","alur","amanat"],"Tokoh adalah pelaku dalam cerita.","🎭"],
+["Tempat, waktu, atau suasana kejadian dalam cerita disebut ....",["latar","tokoh","watak","amanat"],"Latar = tempat, waktu, suasana.","🏞️"],
+["Pesan atau pelajaran yang dapat diambil dari cerita disebut ....",["amanat","alur","latar","tokoh"],"Amanat adalah pesan cerita.","💌"],
+["Sifat tokoh yang diketahui dari ucapan atau perbuatannya disebut ....",["watak","latar","alur","tema"],"Watak = sifat tokoh.","🙂"],
+["Rangkaian kejadian dari awal sampai akhir cerita disebut ....",["alur","latar","amanat","tokoh"],"Alur = urutan peristiwa.","➡️"],
+["Kata tanya ADIKSIMBA adalah ....",["apa, di mana, kapan, siapa, mengapa, bagaimana","apa, ini, kita, siapa, mana, baru","ayo, di sini, kapan, siapa, mari, bagus","apa, dia, kamu, saya, mereka, beliau"],"ADIKSIMBA = Apa, DI mana, Kapan, SIapa, Mengapa, BAgaimana.","❓"],
+];
+const BAB1B=[
+["Bacalah cerita. Siapa tokoh yang mengalami masalah utama?",["Tom","Brian","Jia","Ibu Jia"],"Tom mengalami masalah setelah bola yang diopernya mengenai pot.",T_U],
+["Bacalah cerita. Apa permasalahan utama dalam cerita?",["Tom tidak sengaja memecahkan pot bunga Ibu Jia.","Mereka terlalu asyik bermain sepak bola.","Ibu Jia sangat galak.","Brian tidak mau menerima bola."],"Pot bunga Ibu Jia pecah terkena bola.",T_U],
+MS("Bacalah cerita. Sikap apa yang ditunjukkan Tom ketika meminta maaf?",["Menyalahkan teman.","Berani mengakui kesalahan.","Jujur terhadap tindakan yang dilakukan."],"BC","Tom berani mengakui perbuatannya dan jujur.",T_U),
+P("Perhatikan ilustrasi. Pernyataan: “Willi ingin membantu kucing turun dari pohon.”","Sesuai",["Sesuai","Tidak Sesuai"],"Konteks gambar adalah menolong kucing.",T_V),
+P("Perhatikan ilustrasi. Pernyataan: “Willi sedang bermain-main dengan kucing, bukan menolongnya.”","Tidak Sesuai",["Sesuai","Tidak Sesuai"],"Willi hendak menolong kucing, bukan bermain.",T_V),
+P("Perhatikan ilustrasi. Pernyataan: “Kucing itu diketahui telah dibuang oleh pemiliknya.”","Tidak Sesuai",["Sesuai","Tidak Sesuai"],"Tidak ada informasi bahwa kucing dibuang.",T_V),
+["Perhatikan ilustrasi. Pelajaran yang paling sesuai dari tindakan Willi adalah ....",["Kita harus menyayangi binatang.","Kita harus selalu memiliki hewan peliharaan.","Kita tidak perlu memperhatikan hewan.","Kita harus membiarkan hewan yang kesulitan."],"Kepedulian Willi mengajarkan kasih sayang pada hewan.",T_V],
+["Perhatikan ilustrasi. Watak Willi yang ditunjukkan melalui kepeduliannya kepada kucing adalah ....",["penyayang","pemarah","sombong","pemalas"],"Ia ingin membantu kucing: penyayang.",T_V],
+["Bacalah cerita. Watak yang paling menonjol saat Mia bertekad memperbaiki hasil lombanya adalah ....",["pekerja keras","ceroboh","pemarah","mudah menyerah"],"Mia bertekad berlatih lebih keras.",T_W],
+["Bacalah cerita. Amanat: “Jangan putus asa dalam mencapai cita-cita.”",["Benar","Salah"],"Mia tidak menyerah setelah kalah.",T_W],
+["Bacalah cerita. Amanat: “Mengalahkan orang lain adalah satu-satunya tujuan berlatih.”",["Salah","Benar"],"Cerita tidak mengajarkan hal itu.",T_W],
+["Bacalah cerita. Amanat: “Kekalahan dapat diterima dan dijadikan kesempatan untuk belajar.”",["Benar","Salah"],"Mia menerima kekalahan dan berlatih lagi.",T_W],
+["Bacalah cerita. Permasalahan yang dialami Mia adalah ....",["Mia belum menang dalam perlombaan renang.","Mia tidak dapat mengikuti lomba renang.","Ayah menolak membantu Mia.","Mia tidak suka berenang."],"Mia ikut lomba tetapi belum menang.",T_W],
+MS("Bacalah cerita. Latar yang sesuai saat Mia berdialog dengan ayahnya adalah ....",["Di kamar.","Suasana menegangkan akibat pertengkaran.","Menjelang waktu tidur malam."],"AC","Percakapan terjadi di kamar menjelang tidur.",T_W),
+["Cerita yang memakai kata “aku” atau “saya” sebagai pencerita menggunakan sudut pandang ....",["orang pertama","orang ketiga","orang kedua","tokoh hewan"],"Orang pertama = aku/saya. Orang ketiga = nama tokoh, ia, dia.","🗣️"],
+["Ide dasar sebuah cerita disebut ....",["tema","latar","alur","watak"],"Tema adalah ide dasar cerita.","💡"],
+];
+const BAB1C=[
+["Perhatikan ilustrasi. Suasana yang paling sesuai dengan ekspresi Helen adalah ....",["menakutkan","mengharukan","menyenangkan","meriah"],"Helen ketakutan mendengar bunyi misterius.",T_X],
+P("Apakah kalimat ini memuat keterangan latar tempat atau waktu?\n“Helen bersembunyi di balik selimut.”","Ya",["Ya","Tidak"],"“Di balik selimut” adalah keterangan tempat.",T_X),
+P("Apakah kalimat ini memuat keterangan latar tempat atau waktu?\n“Helen mendengar suara dari luar jendela pada malam hari.”","Ya",["Ya","Tidak"],"“Luar jendela” (tempat) dan “malam hari” (waktu).",T_X),
+P("Apakah kalimat ini memuat keterangan latar tempat atau waktu?\n“Helen adalah anak penakut.”","Tidak",["Ya","Tidak"],"“Penakut” adalah watak, bukan latar.",T_X),
+MS("Bacalah cerita. Sikap terpuji apa yang ditunjukkan Timmy setelah melakukan kesalahan?",["Berusaha bertanggung jawab.","Mengabaikan kelincinya.","Mau belajar memperbaiki kesalahan."],"AC","Timmy berjanji merawat kelinci dan belajar dari buku serta video.",T_Y),
+MS("Bacalah cerita. Apa pesan utama dalam cerita tersebut?",["Memelihara hewan cukup dengan membawanya pulang.","Bertanggung jawablah dalam merawat hewan peliharaan.","Tunaikan tugas dengan sungguh-sungguh."],"BC","Merawat peliharaan adalah tanggung jawab.",T_Y),
+["Bacalah cerita. Apa penyebab utama kelinci Timmy jatuh sakit?",["Timmy melalaikan tanggung jawab memberi makan kelinci.","Timmy menolak memiliki kelinci.","Kak Vio melarang Timmy belajar.","Timmy membaca buku tentang kelinci."],"Timmy lupa memberi makan kelincinya.",T_Y],
+["Bacalah cerita. Tindakan Betty untuk menyelesaikan masalah adalah ....",["Mengganti boneka Aulia sambil meminta maaf.","Mendiamkan Aulia selama dua hari.","Menyuruh Aulia membeli boneka baru sendiri.","Mengambil boneka Aulia yang lain."],"Betty meminta maaf dan memberi boneka pengganti.",T_Z],
+P("Bacalah cerita. Pendapat: “Mendiamkan teman yang melakukan kesalahan merupakan sikap yang patut ditiru.”","Tidak Setuju",["Setuju","Tidak Setuju"],"Masalah sebaiknya diselesaikan dengan berbicara dan memaafkan.",T_Z),
+P("Bacalah cerita. Pendapat: “Mengganti barang yang dirusak menunjukkan tanggung jawab.”","Setuju",["Setuju","Tidak Setuju"],"Betty bertanggung jawab dengan mengganti boneka.",T_Z),
+P("Bacalah cerita. Pendapat: “Mengakui kesalahan dan saling memaafkan patut ditiru.”","Setuju",["Setuju","Tidak Setuju"],"Aulia dan Betty saling memaafkan.",T_Z),
+["Bacalah cerita. Pelajaran utama yang diperoleh dari cerita festival budaya adalah ....",["saling menghargai","saling bersaing","menganggap budaya sendiri paling baik","menghindari budaya lain"],"Mereka belajar menghargai keunikan budaya.",T_AA],
+MS("Bacalah cerita. Manakah pernyataan yang sesuai dengan isi cerita?",["Noah menampilkan tarian dengan iringan angklung Aga.","Nana memperlihatkan pakaian tradisional Korea.","Aga meminta Noah memberikan sepatunya."],"AB","Tidak ada peristiwa Aga meminta sepatu Noah.",T_AA),
+P("Bacalah cerita. “Noah digambarkan percaya diri dan tidak mudah tersinggung.”","Tepat",["Tepat","Tidak Tepat"],"Noah tetap tampil dengan percaya diri.",T_AA),
+P("Bacalah cerita. “Narasi menggunakan sudut pandang orang pertama sebagai pencerita.”","Tidak Tepat",["Tepat","Tidak Tepat"],"Cerita memakai nama tokoh, jadi sudut pandang orang ketiga.",T_AA),
+P("Bacalah cerita. “Amanatnya adalah menghargai kebudayaan orang lain.”","Tepat",["Tepat","Tidak Tepat"],"Setiap negara punya budaya yang unik.",T_AA),
+];
+
+const T_A=story("(1) Banyak orang meninggalkan peralatan listrik tetap tercolok ke stopkontak. (2) Mereka membuat peralatan listrik berada pada mode siaga. (3) Mencabut peralatan listrik ketika tidak digunakan dapat menghemat tagihan listrik. (4) Pasanglah sakelar pada kabel televisi dan alat elektronik lainnya. (5) Matikan daya listrik melalui sakelar tersebut. (6) Beberapa perangkat masih dapat menggunakan listrik walaupun sudah dimatikan. (7) Jadi, jangan membuang energi secara sia-sia setiap hari.");
+const T_B=story("Pada era globalisasi, energi listrik sangat diperlukan manusia. Berkat listrik, kebutuhan rumah tangga dapat tercukupi. Kegiatan perekonomian dapat berjalan dengan bantuan listrik. Aktivitas pada malam hari tidak terganggu karena adanya penerangan listrik.");
+const T_C=story("Pola hidup ramah lingkungan dapat dimulai dari diri sendiri. Salah satu caranya adalah dengan mengurangi penggunaan tas plastik. Tas plastik memperbanyak sampah plastik yang tidak mudah terurai. Selain itu, pembuatan tas plastik membutuhkan banyak energi.");
+const T_D=story("Pemakaian bahan bakar minyak disebut mulai berkurang. Bahan bakar minyak dapat menimbulkan polusi udara. Salah satu hasil olahan minyak bumi adalah solar.\n\nSolar adalah bahan bakar yang berasal dari produk turunan minyak bumi. Produk ini diperoleh melalui distilasi uap minyak bumi pada suhu antara 260–315 derajat Celsius. Solar digunakan sebagai bahan bakar mesin diesel pada kendaraan berat dan mesin produksi.");
+const T_E=story("Beberapa petani sayur di wilayah lereng timur Gunung Slamet, Jawa Tengah, mulai mengeluh. Keluhan mereka terkait meningkatnya penyakit dan hama tanaman. Permasalahan ini terjadi seiring peningkatan suhu lingkungan. Tidak sedikit petani gagal panen. Gagal panen terjadi pada beberapa tanaman yang rentan penyakit, seperti kubis dan cabai.");
+const T_F=story("Kenaikan suhu udara diikuti dengan peningkatan ...... serangga. Dahulu, nyamuk hampir tidak dirasakan sebagai gangguan pada malam hari. Kini, kehadiran nyamuk sudah mengganggu. Selain itu, muncul banyak ulat bulu di halaman dan di dalam rumah. Jadi, terdapat hubungan antara peningkatan suhu dan peningkatan hama yang menyerang tanaman sayur.");
+const T_G=story("Matahari adalah sumber energi yang penting bagi kehidupan di Bumi. Salah satu pemanfaatan energi matahari adalah memanaskan air. Panel pemanas surya di atap rumah menangkap sinar matahari dan mengubah energinya menjadi panas untuk menghangatkan air. Dengan memanfaatkan energi matahari, kita dapat membantu menjaga lingkungan dan menghemat sumber daya alam. Mari, kita semua belajar lebih banyak tentang energi matahari. Kita juga bisa belajar menggunakannya dengan bijak untuk masa depan yang lebih baik.");
+const T_H=story("Energi angin atau bayu telah dimanfaatkan sejak lama untuk membantu pekerjaan manusia, misalnya menggiling biji-bijian. Energi angin juga dapat diubah menjadi listrik dan tidak menghasilkan limbah pencemar saat pembangkitan listrik. Menurut bacaan, PLTB Sidrap di Sulawesi Selatan memiliki 30 turbin kincir angin. Listriknya disalurkan ke Sulawesi Selatan dan Sulawesi Barat.");
+const T_I=story("Mikrohidro adalah mesin kecil yang memanfaatkan aliran air untuk menghasilkan listrik. Air yang digunakan mengalir deras, misalnya di sungai kecil. Mikrohidro biasanya dibuat di dekat sungai. Di dalamnya terdapat turbin yang membantu menghasilkan energi listrik. Mikrohidro menggunakan sumber daya air dan tidak menghasilkan asap hitam saat beroperasi.");
+const T_J=story("Panel surya dapat mengubah energi cahaya matahari menjadi energi listrik. Panel surya sebaiknya dipasang di tempat terbuka dan tidak terhalang pepohonan agar menerima cahaya matahari. Panel surya merupakan salah satu pilihan energi alternatif yang dapat membantu memenuhi berbagai kebutuhan.");
+
+const BAB2A=[
+["Bacalah teks. Gagasan pokok paragraf tersebut terdapat pada kalimat ....",["(3)","(1)","(5)","(7)"],"Kalimat (3) menyatakan cara utama menghemat listrik.",T_A],
+MS("Bacalah teks. Manakah pernyataan yang sesuai isi paragraf?",["Alat elektronik dalam mode siaga tetap memerlukan energi listrik.","Mode siaga lebih hemat energi dibandingkan mematikan alat elektronik.","Mencabut kabel peralatan listrik yang tidak digunakan dapat mengurangi tagihan listrik."],"AC","Mode siaga masih memakai energi; mencabut kabel menghemat listrik.",T_A),
+["Bacalah teks. Pesan sesuai isi paragraf adalah ....",["Menghemat energi listrik.","Menghemat pembiayaan listrik.","Mengurangi pemakaian listrik.","Memperhatikan pemakaian listrik."],"Pesan paling umum: menghemat energi listrik.",T_A],
+["Bacalah teks. Gagasan pokok paragraf tersebut adalah ....",["Kebutuhan energi listrik pada era globalisasi.","Manfaat penerangan listrik di rumah.","Keberadaan sumber energi listrik menipis.","Dampak penggunaan energi listrik berlebihan."],"Kalimat pertama membahas kebutuhan listrik pada era globalisasi.",T_B],
+MS("Bacalah teks. Manakah gagasan pendukung paragraf tersebut?",["Manusia dapat memenuhi kebutuhan dengan listrik.","Aktivitas malam manusia terganggu karena adanya listrik.","Berkat keberadaan listrik, roda perekonomian dapat berputar."],"AC","Pilihan B bertentangan dengan bacaan.",T_B),
+P("Bacalah teks. “Pola hidup ramah lingkungan dapat dimulai dari diri sendiri.”","Opini",["Fakta","Opini"],"Pernyataan ini bernada anjuran/pendapat.",T_C),
+P("Bacalah teks. “Sampah plastik merupakan jenis sampah yang tidak mudah terurai.”","Fakta",["Fakta","Opini"],"Dapat diuji kebenarannya.",T_C),
+P("Bacalah teks. “Pembuatan tas plastik membutuhkan banyak energi.”","Fakta",["Fakta","Opini"],"Membahas hal yang dapat diuji.",T_C),
+["Bacalah teks. “Gagasan pokok paragraf pertama adalah pemakaian bahan bakar minyak mulai berkurang.”",["Benar","Salah"],"Kalimat pertama paragraf pertama.",T_D],
+["Bacalah teks. “Gagasan pokok paragraf kedua adalah solar sebagai bahan bakar turunan minyak bumi.”",["Benar","Salah"],"Paragraf kedua membahas solar.",T_D],
+["Bacalah teks. “Gagasan pokok paragraf pertama adalah pemakaian bahan bakar minyak menimbulkan polusi udara.”",["Salah","Benar"],"Polusi udara hanya gagasan pendukung.",T_D],
+["Bacalah teks. Pada kalimat “Produk ini diperoleh melalui distilasi uap minyak bumi”, kata “ini” merujuk pada ....",["Solar, produk turunan minyak bumi.","Pemakaian bahan bakar minyak.","Polusi udara.","Mesin diesel."],"“Produk ini” merujuk pada solar.",T_D],
+["Bacalah teks. Kalimat persuasif yang sesuai dengan isi bacaan adalah ....",["Kurangi penggunaan bahan bakar minyak.","Marilah kita menggunakan bahan bakar minyak.","Perbanyaklah memakai bahan bakar solar.","Gunakanlah bahan bakar solar."],"Kalimat itu mengajak mengurangi bahan bakar minyak.",T_D],
+];
+const BAB2B=[
+["Bacalah teks. Teks tersebut memperkenalkan permasalahan yang akan dibahas. Teks tersebut merupakan bagian .... dari struktur eksposisi.",["Pendahuluan","Argumen","Penutup","Penegasan ulang"],"Teks memperkenalkan masalah hama tanaman.",T_E],
+["Bacalah teks. Jika ditanyakan lokasi petani dalam kalimat pertama, kata tanya yang tepat adalah ....",["Di mana","Apa","Siapa","Kapan"],"“Di mana” menanyakan lokasi.",T_E],
+["Bacalah teks. Arti kata “hama” dalam bacaan tersebut adalah ....",["Organisme pengganggu tanaman yang merugikan.","Serangga penyebab gagal panen saja.","Semua hewan yang mengganggu produksi pertanian.","Binatang perusak tanaman budi daya petani saja."],"Hama = organisme pengganggu tanaman yang merugikan.",T_E],
+["Bacalah teks. Gagasan pokok paragraf tersebut adalah ....",["Peningkatan populasi serangga berkaitan dengan kenaikan suhu udara.","Penyebab kenaikan suhu udara.","Jenis tanaman sayur yang disukai manusia.","Gangguan nyamuk pada malam hari saja."],"Paragraf mengaitkan kenaikan suhu dengan serangga.",T_F],
+MS("Bacalah teks. Manakah kalimat tanya yang dapat dijawab berdasarkan paragraf tersebut?",["Apa bukti bahwa kehadiran nyamuk saat ini sudah menjadi gangguan?","Mengapa populasi serangga meningkat belakangan ini menurut bacaan?","Di mana tempat yang paling disukai ulat bulu untuk berkembang biak?"],"AB","Tempat favorit ulat bulu tidak dijelaskan.",T_F),
+["Bacalah teks. Istilah khusus yang tepat untuk melengkapi kalimat pertama bacaan adalah ....",["Populasi","Ekosistem","Habitat","Spesies"],"Populasi = jumlah individu sejenis di suatu wilayah.",T_F],
+MS("Bacalah teks. Manakah kalimat yang menyatakan ajakan atau penegasan ulang pendapat penulis?",["Matahari adalah salah satu sumber energi yang sangat penting bagi kehidupan di Bumi.","Kita juga bisa belajar menggunakannya dengan bijak untuk masa depan yang lebih baik.","Mari, kita semua belajar lebih banyak tentang energi matahari."],"BC","Keduanya ada di bagian penegasan ulang.",T_G),
+["Bacalah teks. “Energi angin dimanfaatkan manusia untuk mengolah hasil panen.”",["Benar","Salah"],"Contohnya menggiling biji-bijian.",T_H],
+["Bacalah teks. “Energi angin menimbulkan limbah pencemar ketika menghasilkan listrik.”",["Salah","Benar"],"Energi angin tidak menghasilkan limbah pencemar.",T_H],
+["Bacalah teks. “PLTB Sidrap mengaliri listrik di Sulawesi Selatan dan Sulawesi Barat.”",["Benar","Salah"],"Disebutkan dalam bacaan.",T_H],
+P("Bacalah teks. Apakah mikrohidro dapat beroperasi di perairan tenang berdasarkan cara kerja yang dijelaskan?","Tidak",["Ya","Tidak"],"Mikrohidro memakai air yang mengalir deras.",T_I),
+P("Bacalah teks. Apakah mikrohidro dapat menghasilkan listrik yang dimanfaatkan warga?","Ya",["Ya","Tidak"],"Mikrohidro menghasilkan listrik.",T_I),
+P("Bacalah teks. Apakah mikrohidro menimbulkan polusi asap saat memproduksi listrik?","Tidak",["Ya","Tidak"],"Tidak menghasilkan asap hitam.",T_I),
+["Kata tanya untuk menanyakan alasan atau penyebab adalah ....",["Mengapa","Kapan","Di mana","Siapa"],"Mengapa = alasan/penyebab.","❓"],
+["Kata tanya untuk menanyakan cara atau proses adalah ....",["Bagaimana","Siapa","Kapan","Apa"],"Bagaimana = cara/proses/keadaan.","❓"],
+];
+const BAB2C=[
+["Bacalah teks. Apa fungsi panel surya menurut bacaan?",["Mengubah cahaya matahari menjadi listrik.","Mengubah air menjadi angin.","Mengubah minyak bumi menjadi air.","Mengubah listrik menjadi sampah."],"Panel surya mengubah cahaya matahari menjadi listrik.",T_J],
+["Bacalah teks. Di mana panel surya sebaiknya dipasang?",["Di tempat terbuka yang menerima sinar matahari.","Di bawah pohon yang sangat rindang.","Di dalam lemari.","Di ruangan gelap."],"Agar menerima cahaya matahari.",T_J],
+["Bacalah teks. Kata tanya yang tepat untuk menanyakan alasan pemasangan panel surya di tempat terbuka adalah ....",["Mengapa","Kapan","Siapa","Di mana"],"Mengapa digunakan untuk menanyakan alasan.",T_J],
+["Manakah yang merupakan opini?",["Menurut saya, panel surya adalah penemuan paling hebat.","Panel surya menerima cahaya matahari.","Panel surya dapat menghasilkan energi listrik.","Panel surya dapat dipasang di atap rumah."],"“Menurut saya” dan “paling hebat” menunjukkan penilaian pribadi.","☀️"],
+["Dalam kalimat “Panel surya membutuhkan cahaya matahari karena cahaya tersebut digunakan untuk menghasilkan listrik”, kata “karena” merupakan ....",["Konjungsi penyebab","Konjungsi kronologis","Kata tanya","Kata kerja mental"],"“Karena” menghubungkan sebab dan akibat.","🔗"],
+["Manakah kalimat yang mengandung kata kerja mental?",["Rani menyadari pentingnya menghemat energi.","Ayah memasang panel surya.","Ibu menyalakan lampu.","Budi membawa botol minum."],"“Menyadari” berkaitan dengan pikiran.","🧠"],
+["Dalam kalimat “Panel surya menghasilkan listrik. Alat ini membutuhkan cahaya matahari”, kata “ini” merujuk pada ....",["Panel surya","Matahari","Cahaya","Listrik"],"Alat yang dimaksud adalah panel surya.","👉"],
+["Urutan struktur teks eksposisi yang tepat adalah ....",["Pendahuluan, argumentasi, penegasan ulang.","Argumentasi, pendahuluan, penegasan ulang.","Penegasan ulang, argumentasi, pendahuluan.","Pendahuluan, penegasan ulang, argumentasi."],"Pendahuluan → argumentasi → penegasan ulang.","📝"],
+["Kalimat yang menunjukkan perujukan sumber informasi adalah ....",["Menurut bacaan tentang mikrohidro, aliran air dapat membantu menghasilkan listrik.","Matikan lampu sebelum tidur!","Lampu itu berwarna putih.","Aku merasa senang hari ini."],"Kalimat itu menyebut sumber rujukan.","📚"],
+["Dalam tabel KW, pertanyaan “Bagaimana biogas dibuat?” yang belum diketahui jawabannya ditulis di kolom ....",["W (hal yang ingin diketahui)","K (hal yang sudah diketahui)","Judul","Kesimpulan"],"W = Want to know.","📋"],
+P("“Sumber energi fosil bersifat terbatas dan membutuhkan waktu sangat lama untuk diperbarui.”","Fakta",["Fakta","Opini"],"Pembentukan energi fosil memang sangat lama.","⛽"),
+P("“Biogas diperoleh dengan memproses sampah atau limbah organik melalui proses anaerobik.”","Fakta",["Fakta","Opini"],"Proses anaerobik = tanpa oksigen.","♻️"),
+P("“Biogas dapat dimanfaatkan sebagai bahan bakar kendaraan dan alternatif bahan bakar LPG.”","Fakta",["Fakta","Opini"],"Biogas dapat digunakan sebagai bahan bakar.","🔥"),
+["Kalimat yang mengajak atau membujuk pembaca melakukan sesuatu disebut kalimat ....",["persuasif","perujukan","tanya","berita"],"Contoh: Mari kita hemat listrik!","📣"],
+["Bagian akhir teks eksposisi yang menegaskan kembali pendapat penulis disebut ....",["penegasan ulang","pendahuluan","argumentasi","judul"],"Contoh: Oleh karena itu, kita perlu mengurangi plastik.","🔁"],
+["Contoh kata teknis dalam teks tentang energi adalah ....",["turbin","rumah","senang","besar"],"Kata teknis = istilah khusus suatu bidang.","⚙️"],
+["Penyajian informasi dengan gambar, simbol, dan teks singkat disebut ....",["infografik","surat pribadi","daftar hadir","dongeng"],"Infografik memadukan gambar dan teks singkat.","📊"],
+];
+
+const T_AB=story("Kebiasaan minum air putih yang cukup sering diabaikan. Padahal kurang minum dapat berdampak buruk pada kesehatan. Air merupakan komponen utama tubuh manusia. Tubuh memerlukan cairan untuk mendukung berbagai fungsi dasar, termasuk pencernaan, sirkulasi darah, dan pengaturan suhu tubuh. Penulis mengajak pembaca memulai perubahan kecil dengan mencukupi kebutuhan air putih setiap hari.");
+const T_AC=story("Makanan manis sering menjadi bagian dari kehidupan sehari-hari anak. Bahkan makanan manis terkadang diberikan sebagai hadiah. Namun, kebiasaan mengonsumsi gula secara berlebihan dapat berdampak buruk pada kesehatan. Bakteri di mulut memanfaatkan gula dan dapat menyebabkan kerusakan gigi. Karies gigi dapat berdampak jangka panjang pada kesehatan gigi anak. Konsumsi gula berlebihan juga berkaitan dengan risiko obesitas, diabetes, dan masalah kesehatan lainnya.");
+const T_AD=story("Ale mengajak teman-temannya berlibur ke pantai. Ana menyambut ajakan tersebut dengan gembira karena mereka dapat berenang dan bermain voli di pantai. Romi tidak setuju. Menurutnya, saat itu masih musim hujan sehingga lebih baik berlibur di tempat yang aman. Kai menengahi mereka dan mengusulkan agar tujuan liburan dipikirkan kembali.");
+const T_AE=story("Penulis berpendapat bahwa pemeriksaan kesehatan berkala sangat penting. Melalui pemeriksaan rutin, kita dapat mengetahui kondisi tubuh. Jika tubuh tidak bugar atau muncul gejala sakit, kita dapat mengantisipasinya lebih awal.");
+const T_AF=story("(1) Menurut bacaan buku, sebanyak 13 juta orang di Indonesia melakukan pengecekan kesehatan jiwa. (2) Dari pemeriksaan tersebut, sebanyak 118.143 orang mengalami gejala gangguan kecemasan. (3) Fenomena ini harus diwaspadai karena mengancam kesehatan mental masyarakat.\n\n(4) Rasa cemas tidak sama dengan gangguan kecemasan. (5) Rasa cemas merupakan bentuk perlindungan diri dari bahaya. (6) Sementara itu, gangguan kecemasan dapat meliputi rasa takut yang muncul dalam situasi yang tidak berbahaya.");
+const T_AG=story("Penggunaan gawai oleh anak-anak masih menjadi perdebatan. Sebagian orang berpendapat bahwa gawai membantu anak belajar. Sebagian lainnya menilai bahwa gawai membawa masalah baru bagi anak.\n\nGawai dapat membantu anak belajar melalui aplikasi edukatif. Namun, terlalu lama bermain gawai dapat membuat anak kurang aktif bergerak. Orang tua berperan penting dalam mengatur penggunaan gawai. Batasi waktu bermain gawai, ciptakan kegiatan lain yang menyenangkan, dan jelaskan dampak negatif penggunaan berlebihan.");
+const T_AH=story("Kampanye pola hidup sehat makin gencar di media sosial. Bukan hanya anak muda, orang tua pun mengikuti tren ini. Kemudahan mengakses informasi membuat kampanye menyebar dengan cepat.\n\nIndonesia meluncurkan Gerakan Masyarakat Hidup Sehat (Germas). Germas dilaksanakan serentak di seluruh wilayah Indonesia dengan tujuan meningkatkan kualitas hidup masyarakat. Gerakan ini bermanfaat untuk memberikan edukasi kesehatan kepada semua lapisan masyarakat.");
+
+const BAB3A=[
+["Bacalah teks. Siapa yang menyampaikan pendapat setuju terhadap ajakan Ale?",["Ana","Ale","Romi","Kai"],"Ana menyambut ajakan dengan gembira.",T_AD],
+["Bacalah teks. “Ale adalah orang yang pertama kali mengajak teman-temannya berlibur ke pantai.”",["Benar","Salah"],"Ale yang mengawali ajakan.",T_AD],
+["Bacalah teks. “Romi menolak ide Ale karena cuaca sedang aman.”",["Salah","Benar"],"Romi menolak karena musim hujan.",T_AD],
+["Bacalah teks. “Kai mengusulkan agar mereka tetap pergi ke pantai meskipun sedang musim hujan.”",["Salah","Benar"],"Kai mengusulkan tujuan dipikirkan kembali.",T_AD],
+["Bacalah teks. Alasan Romi untuk memperkuat pendapatnya adalah ....",["Liburan ke pantai kurang cocok pada musim hujan.","Romi ingin berlibur ke tempat lain tanpa alasan.","Liburan di pantai tidak pernah menyenangkan.","Pantai sangat jauh dari rumah."],"Musim hujan menjadi alasan Romi.",T_AD],
+MS("Bacalah teks. Pendapat mana yang mendukung isi teks?",["Jangan menunggu sakit untuk mulai berolahraga secara rutin.","Pemeriksaan kesehatan rutin semestinya menjadi agenda yang penting.","Pemeriksaan kesehatan rutin perlu dilakukan untuk mengetahui kondisi badan."],"BC","Olahraga bukan topik teks ini.",T_AE),
+["Bacalah teks. Manakah sanggahan yang secara langsung mempertanyakan manfaat pemeriksaan rutin untuk mengantisipasi gejala sakit lebih awal?",["Menurut saya, pemeriksaan kesehatan rutin belum tentu mampu mengantisipasi gejala sakit lebih awal.","Saya kurang sependapat karena pemeriksaan rutin bisa menimbulkan kecemasan berlebihan.","Pemeriksaan kesehatan hanya dianjurkan untuk orang yang mempunyai masalah kesehatan tertentu.","Pemeriksaan kesehatan rutin tidak selalu menjadi jalan utama untuk mendeteksi kondisi tubuh."],"Pilihan itu langsung mempertanyakan manfaat antisipasi gejala (contoh sanggahan dalam latihan).",T_AE],
+["Bacalah teks. Apa topik utama yang dibahas dalam teks tersebut?",["Pentingnya melakukan pemeriksaan kesehatan secara rutin.","Manfaat olahraga rutin agar tubuh selalu sehat.","Pemeriksaan kesehatan khusus bagi orang lanjut usia.","Jenis-jenis penyakit yang terdeteksi oleh pemeriksaan kesehatan."],"Pokok bahasan: pemeriksaan kesehatan berkala.",T_AE],
+["Bacalah teks. Manakah pendapat atau penilaian penulis dalam teks tersebut?",["Fenomena ini harus diwaspadai karena mengancam kesehatan mental masyarakat.","Sebanyak 118.143 juta orang menderita kecemasan.","Sebanyak 13 juta orang di Indonesia melakukan pengecekan kesehatan jiwa.","Gangguan kecemasan dapat meliputi rasa takut dalam situasi yang tidak berbahaya."],"“Harus diwaspadai” adalah penilaian penulis.",T_AF],
+["Bacalah teks. Kalimat bernomor yang menyajikan data berupa fakta dalam paragraf pertama adalah ....",["(1) dan (2)","(1) saja","(2) dan (3)","(1), (2), dan (3)"],"Kalimat (3) berisi penilaian penulis.",T_AF],
+["Bacalah teks. Gagasan pokok paragraf kedua adalah ....",["Rasa cemas tidak sama dengan gangguan kecemasan.","Rasa cemas adalah hal yang wajar.","Rasa cemas wajar dirasakan siapa saja.","Rasa cemas adalah bentuk perlindungan diri dari bahaya."],"Kalimat (4) adalah gagasan pokok, sisanya menjelaskan.",T_AF],
+["Tanggapan yang mendukung pendapat orang lain disebut ....",["persetujuan","sanggahan","simpulan","pendahuluan"],"Contoh: Saya setuju karena …","👍"],
+["Tanggapan yang menolak pendapat dengan alasan yang jelas disebut ....",["sanggahan","persetujuan","amanat","judul"],"Contoh: Saya kurang setuju karena …","✋"],
+["Urutan struktur teks argumentasi yang tepat adalah ....",["pendahuluan – tubuh argumen – simpulan","simpulan – pendahuluan – tubuh argumen","tubuh argumen – simpulan – pendahuluan","pendahuluan – simpulan – tubuh argumen"],"Isu diperkenalkan, dijelaskan, lalu disimpulkan.","📝"],
+];
+const BAB3B=[
+["Bacalah teks. “Kalimat pertama paragraf pertama memperkenalkan isu yang akan dibahas.”",["Benar","Salah"],"Kalimat itu memperkenalkan perdebatan soal gawai.",T_AG],
+["Bacalah teks. “Kalimat tentang manfaat aplikasi edukatif merupakan bagian tubuh argumen.”",["Benar","Salah"],"Manfaat aplikasi adalah argumen.",T_AG],
+["Bacalah teks. “Anjuran membatasi penggunaan gawai dapat digunakan sebagai simpulan berupa saran.”",["Benar","Salah"],"Saran pembatasan dapat menjadi simpulan.",T_AG],
+["Bacalah teks. Gagasan pokok paragraf pertama adalah ....",["Penggunaan gawai oleh anak masih menjadi perdebatan.","Gawai dapat digunakan sebagai media belajar anak.","Gawai membawa permasalahan baru bagi anak.","Orang tua perlu mengatur waktu anak menggunakan gawai."],"Paragraf pertama memperkenalkan perdebatan.",T_AG],
+["Bacalah teks. Simpulan yang paling sesuai dengan keseluruhan teks adalah ....",["Orang tua harus memahami manfaat dan risiko gawai serta mengatur penggunaannya dengan bijak.","Anak-anak hanya perlu membatasi waktu bermain gawai dan bermain di luar ruangan.","Orang tua harus melarang anak menggunakan gawai sama sekali.","Orang tua perlu menolak pemberian gawai meskipun digunakan untuk belajar."],"Simpulan mencakup manfaat, risiko, dan penggunaan bijak.",T_AG],
+MS("Bacalah teks. Manakah penjelasan kosakata yang sesuai dengan konteks bacaan?",["Gencar berarti dilakukan secara intensif dan terus-menerus.","Tren berarti kecenderungan atau kebiasaan yang sedang populer.","Serentak berarti program tidak mungkin dilaksanakan bersama-sama."],"AB","Serentak berarti bersama-sama pada waktu yang sama.",T_AH),
+P("Bacalah teks. Apakah kemudahan akses informasi mempermudah kampanye hidup sehat?","Ya",["Ya","Tidak"],"Kampanye menyebar cepat karena informasi mudah diakses.",T_AH),
+P("Bacalah teks. Apakah masyarakat mengikuti tren pola hidup sehat lewat media sosial?","Ya",["Ya","Tidak"],"Anak muda dan orang tua mengikuti tren ini.",T_AH),
+P("Bacalah teks. Apakah Germas hanya menyeleksi masyarakat yang belum menerapkan pola hidup sehat?","Tidak",["Ya","Tidak"],"Germas memberi edukasi kepada semua lapisan masyarakat.",T_AH),
+P("Bacalah teks. Gagasan pendukung: “Media sosial berperan menyebarkan kampanye hidup sehat kepada berbagai kalangan usia.”","Tepat",["Tepat","Tidak Tepat"],"Anak muda dan orang tua ikut serta.",T_AH),
+P("Bacalah teks. Gagasan pendukung: “Orang tua lebih antusias mengikuti kampanye daripada anak muda.”","Tidak Tepat",["Tepat","Tidak Tepat"],"Bacaan tidak membandingkan antusiasme.",T_AH),
+P("Bacalah teks. Gagasan pendukung: “Edukasi kesehatan melalui Germas menjangkau masyarakat dari berbagai tingkatan.”","Tepat",["Tepat","Tidak Tepat"],"Disebutkan: semua lapisan masyarakat.",T_AH),
+["Bacalah teks. Apa tujuan penulis menyoroti bahaya kurang minum air putih?",["Menyadarkan pembaca tentang pentingnya air putih bagi kesehatan.","Mengkritik semua kebiasaan masyarakat.","Menunjukkan keunggulan minuman berenergi.","Mengajak pembaca membeli minuman manis."],"Penulis ingin meningkatkan kesadaran.",T_AB],
+["Bacalah teks. Manakah kalimat fakta dari bacaan?",["Air merupakan komponen utama tubuh manusia.","Penting bagi kita untuk memahami peran air putih.","Jagalah keseimbangan tubuh dan wujudkan gaya hidup yang lebih sehat!"],"Pernyataan yang dapat diperiksa kebenarannya.",T_AB],
+["Bacalah teks. Manakah opini berupa anjuran penulis tentang kebiasaan minum air putih?",["Kebiasaan minum air putih yang cukup setiap hari penting untuk menjaga kesehatan.","Air merupakan komponen utama tubuh manusia.","Kekurangan cairan dapat mengganggu fungsi tubuh.","Semua minuman dapat menggantikan air putih tanpa memengaruhi kesehatan."],"Kalimat itu berisi anjuran penulis.",T_AB],
+["Bacalah teks. “Karies gigi dapat membawa dampak jangka panjang bagi kesehatan gigi anak.”",["Benar","Salah"],"Disebutkan dalam bacaan.",T_AC],
+["Bacalah teks. “Konsumsi gula berlebihan dapat menyebabkan masalah kesehatan gigi anak.”",["Benar","Salah"],"Bakteri memanfaatkan gula dan merusak gigi.",T_AC],
+["Bacalah teks. “Makanan manis yang berlebihan dapat memengaruhi kesehatan anak.”",["Benar","Salah"],"Berkaitan dengan obesitas, diabetes, dll.",T_AC],
+MS("Bacalah teks. Saran yang tepat untuk mengatasi masalah dalam bacaan adalah ....",["Mengganti sebagian makanan manis dengan camilan sehat, seperti buah segar.","Memberikan pemahaman kepada anak tentang dampak buruk gula berlebihan.","Menjadikan makanan manis sebagai hadiah utama setiap kali anak berhasil."],"AB","Pilihan C justru menambah konsumsi gula.",T_AC),
+];
+
+const T_L=story("Cara Membuat Kipas dari Kertas\n1. Siapkan kertas persegi.\n2. Gunakan kertas HVS, majalah bekas, atau kertas kado.\n3. Siapkan lem kertas.\n4. ........\n5. Balikkan kertas dan lipat ke arah berbeda dengan ukuran lipatan yang sama.\n6. Ulangi hingga seluruh kertas terlipat.\n7. Lipat kembali kertas hingga menjadi dua bagian sama besar.\n8. Rekatkan sisi kertas yang berhadapan.\n9. Ikat ujung bawah kipas dengan benang atau pita sekitar 2 cm di atas pangkal kipas.\n10. ........");
+const T_M=story("(1) Cara Membuat Pupuk Kompos\n(2) Pengolahan sampah dapat dimulai dari rumah. Sampah organik bisa diolah menjadi sesuatu yang bermanfaat, misalnya kompos.\n(3) ........\n• Pisau\n• Sisa sayur dan buah, dedaunan, serta rumput kering\n• 10 ml larutan bakteri EM4\n• Bak penampungan atau karung\n(4) Langkah-langkah: kumpulkan sampah organik; campurkan bahan yang telah dipotong kecil; percikkan larutan EM4 lalu campur hingga merata; masukkan bahan ke dalam bak atau karung.\n(5) ........");
+const T_K=story("Membuat Kincir Angin\n1. Siapkan kertas berbentuk bujur sangkar berukuran 20 × 20 cm.\n2. Buat garis diagonal. Potong dari ujung menuju tengah, tetapi jangan sampai kertas terputus.\n3. Lipat sudut yang berselang-seling ke tengah dan tempel menggunakan double tape.\n4. Buat tekukan pada ujung kawat dan masukkan kawat ke lubang kincir.\n5. Sisipkan kawat ke dalam sedotan plastik.\n6. Tekuk kawat agar kincir tidak lepas.\n7. Siapkan botol bekas berisi pasir sebagai kaki kincir.\n8. Tancapkan kincir ke pasir.");
+const T_N=story("Poster: Cara Mudah Mengurangi Sampah Plastik\n1. Jangan menggunakan bahan plastik sekali pakai.\n2. Gunakan tas kain sebagai kantong belanja.\n3. Pilih kemasan berbahan kertas atau kardus.");
+const T_O=story("Tempat Pakaian dari Galon Bekas\nAlat dan bahan: galon kosong, gunting, cat akrilik, kuas, pita atau tali, spidol permanen.\nLangkah-langkah: Pertama, pastikan galon bersih dan kering. Buat garis panduan pemotongan 20 cm dari bagian atas. Potong sesuai garis dengan hati-hati (tugas orang dewasa). Pasang pita atau selotip pada bagian yang terpotong. Jika ingin menghias, gunakan cat dan kuas, lalu biarkan kering. Terakhir, buat pegangan yang cukup kuat.\nPenutup: Tempat pakaian membantu mengumpulkan pakaian kotor agar kamar lebih rapi. Selamat mencoba!");
+const T_P=story("Percobaan Listrik dari Lemon\nAlat dan bahan: 6 buah lemon, 6 kabel penjepit buaya, 6 koin tembaga, 6 paku, dan lampu LED. Lemon dan logam dirangkai dengan kabel untuk mengalirkan listrik ke LED. Hasil yang diharapkan: LED menyala. (Bacaan untuk latihan memahami teks, bukan panduan praktik.)");
+const T_Q=story("Lampu Minyak dari Kaleng Bekas\nBahan: kaleng minuman bekas, kapas, minyak jelantah, gunting, korek api. Kaleng dipotong, sisi atasnya digunting, lalu dibuat lubang dan bagian sisinya dibentuk. Kapas menjadi sumbu dan minyak jelantah menjadi bahan bakar. Penulis mengingatkan agar berhati-hati supaya tidak terjadi kebakaran. (Bacaan latihan saja: anak tidak boleh membuat atau menyalakan lampu minyak sendiri.)");
+
+const BAB4A=[
+["Bacalah teks petunjuk. Langkah yang tepat untuk mengisi bagian 4 adalah ....",["Lipat kertas pada salah satu ujung sekitar 1–2 cm.","Potong kertas menjadi dua bagian sama besar.","Tempelkan potongan kertas yang satu dengan potongan lain.","Gunting kertas menjadi potongan berukuran 1–2 cm."],"Langkah 5 menyebut lipatan ke arah berbeda, jadi langkah 4 adalah lipatan pertama.",T_L],
+["Bacalah teks petunjuk. Kalimat yang paling tepat untuk melengkapi bagian 10 adalah ....",["Rentangkan lipatan kipas hingga membentuk setengah lingkaran dan kipas siap dipakai.","Rekatkan semua lipatan menjadi satu.","Pasang tangkai baru tanpa membuka lipatan.","Regangkan lipatan hingga membentuk lingkaran penuh."],"Setelah diikat, kipas direntangkan menjadi setengah lingkaran.",T_L],
+["Bacalah teks. Bagian (3) seharusnya diberi judul ....",["Alat dan bahan","Tujuan","Langkah-langkah","Penutup atau simpulan"],"Isinya daftar alat dan bahan.",T_M],
+["Bacalah teks. Paragraf yang paling sesuai untuk melengkapi bagian (5) adalah ....",["Mengolah sampah organik menjadi kompos dapat membantu menjaga lingkungan dan menyuburkan tanaman di rumah.","Sampah plastik dapat dipilah dan ditempatkan di wadah tertutup.","Sampah organik yang tidak dikelola dengan baik dapat menimbulkan bau dan mengundang lalat.","Sampah organik berasal dari hewan dan tumbuhan, misalnya kulit pisang dan sisa sayuran."],"Penutup merangkum manfaat kompos.",T_M],
+["Berikut yang merupakan kalimat perintah adalah ....",["Kumpulkan sampah organik yang ada di rumah, misalnya sisa sayur dan buah.","Berikut langkah-langkah membuat pupuk kompos.","Kita semua menyadari bahwa pengolahan sampah bisa dimulai dari rumah.","Kita bisa mengolah sampah organik di rumah menjadi sesuatu yang bermanfaat."],"“Kumpulkan” menunjukkan perintah.",T_M],
+["Bacalah teks. “Kalimat ‘Lipat sudut yang berselang-seling ke tengah’ termasuk kalimat perintah.”",["Benar","Salah"],"Kalimat itu meminta pembaca melakukan tindakan.",T_K],
+["Bacalah teks. “Kata ‘siapkan’ dan ‘buat’ menunjukkan tindakan yang diminta dalam petunjuk.”",["Benar","Salah"],"Keduanya kata perintah.",T_K],
+MS("Bacalah teks. Alat dan bahan yang terdapat pada petunjuk membuat kincir angin adalah ....",["Gunting","Lem kertas","Sedotan plastik"],"AC","Perekatnya double tape, bukan lem kertas.",T_K),
+MS("Bacalah teks. Manakah langkah pemasangan kawat pada kincir angin?",["Buat tekukan di ujung kawat.","Masukkan ujung kawat ke lubang kincir.","Tempel ujung kawat dengan double tape."],"AB","Double tape untuk merekatkan lipatan kertas.",T_K),
+["Bacalah poster. Poster tersebut termasuk petunjuk untuk ....",["Melakukan sesuatu","Membuat sesuatu","Memainkan sesuatu","Menggunakan sesuatu"],"Poster menjelaskan cara melakukan kegiatan mengurangi sampah.",T_N],
+["Bacalah poster. Ciri kebahasaan yang terdapat dalam poster tersebut adalah ....",["Langkah 1 menggunakan kata larangan.","Langkah 1 menggunakan kata kerja tanpa imbuhan.","Langkah 2 menggunakan kata kerja berpartikel -lah.","Langkah 3 menggunakan kata saran seperti “sebaiknya”."],"“Jangan” menyatakan larangan.",T_N],
+["Bacalah teks. Tujuan teks petunjuk tersebut adalah ....",["Menjelaskan langkah membuat tempat pakaian dari galon bekas.","Menjelaskan cara menyimpan pakaian tanpa membuat tempat pakaian.","Mengajak merapikan kamar tanpa menjelaskan pembuatan barang.","Menjelaskan langkah membersihkan kamar."],"Teks menjelaskan pembuatan tempat pakaian.",T_O],
+["Bacalah teks. Pembuka yang paling sesuai untuk bacaan tersebut adalah ....",["Tahukah kamu bahwa galon bekas bisa dijadikan barang bermanfaat? Ikuti langkah-langkah berikut!","Tempat pakaian kotor tersedia dalam berbagai ukuran dan warna. Pelajari ukurannya!","Pakaian kotor yang berserakan harus segera dirapikan.","Kumpulkan galon bekas agar dapat diolah kembali."],"Pembuka memperkenalkan pemanfaatan galon.",T_O],
+["Bacalah teks. Kata yang menunjukkan urutan langkah pada teks tersebut adalah ....",["Terakhir","Dan","Dari","Jika"],"“Terakhir” menandai langkah paling akhir.",T_O],
+];
+const BAB4B=[
+["Bacalah teks. Bentuk kertas yang digunakan untuk membuat kincir adalah ....",["Bujur sangkar","Lingkaran","Segitiga","Oval"],"Kertas bujur sangkar 20 × 20 cm.",T_K],
+["Bacalah teks. Setelah membuat garis diagonal dan memotong kertas, langkah berikutnya adalah ....",["Melipat sudut kertas berselang-seling ke tengah.","Membuang kertas.","Mengisi botol dengan air.","Menancapkan kertas langsung ke pasir."],"Lihat langkah 3.",T_K],
+["Bacalah teks. Apa tujuan menekuk kawat pada langkah keenam?",["Agar kincir tidak lepas.","Agar pasir berubah warna.","Agar kertas bertambah besar.","Agar botol menjadi ringan."],"Tekukan menjaga kincir tidak lepas.",T_K],
+["Manakah kalimat yang menggunakan konjungsi kronologis?",["Lipat sudut kertas, kemudian tempelkan ke tengah.","Kincir berputar karena ada angin.","Saya menyukai kincir angin.","Kincir angin berwarna merah."],"“Kemudian” menunjukkan urutan waktu.","⏭️"],
+["Media yang paling tepat untuk menyajikan urutan langkah membuat kincir dengan gambar dan keterangan singkat adalah ....",["Infografik","Daftar nama siswa","Daftar hadir","Surat pribadi"],"Infografik memadukan gambar dan teks singkat.","📊"],
+MS("Bacalah teks. Benda yang disebut sebagai alat atau bahan percobaan adalah ....",["Buah lemon","Modul layar angka digital","Lampu LED"],"AC","Modul layar digital tidak disebutkan.",T_P),
+MS("Bacalah teks. Hasil yang diharapkan dari percobaan adalah ....",["Arus listrik mengalir melalui lampu LED.","Lampu LED dapat menyala.","Kabel penjepit buaya menyala."],"AB","Yang menyala adalah LED, bukan kabel.",T_P),
+["Bacalah teks. Urutan yang disebutkan dalam bacaan setelah kaleng dipotong adalah ....",["Menggunting sisi atas, melubangi bagian sisi, lalu membentuknya.","Melipat kapas, menuangkan minyak, lalu melubangi sisi kaleng.","Menuangkan minyak, memasukkan kapas, lalu menyalakan api.","Membuat lubang sumbu, memotong kaleng lagi, lalu melipat kapas."],"Sesuai urutan dalam bacaan (pemahaman teks, bukan praktik).",T_Q],
+MS("Manakah yang merupakan kalimat perintah?",["Lipatlah kapas.","Potong kaleng menjadi dua.","Lampu minyak siap digunakan."],"AB","Kalimat C menyatakan keadaan.",T_Q),
+["Bacalah teks. “Minyak yang disebutkan adalah minyak yang belum pernah dipakai untuk menggoreng.”",["Salah","Benar"],"Minyak jelantah adalah minyak bekas pakai.",T_Q],
+["Bacalah teks. “Kapas berfungsi sebagai sumbu lampu minyak.”",["Benar","Salah"],"Disebutkan dalam bacaan.",T_Q],
+["Bacalah teks. “Lampu minyak yang menyala perlu dijauhkan dari benda yang mudah terbakar.”",["Benar","Salah"],"Penulis mengingatkan bahaya kebakaran.",T_Q],
+["Urutan struktur teks petunjuk membuat benda yang paling tepat adalah ....",["Tujuan, alat dan bahan, langkah-langkah, penutup.","Penutup, tujuan, langkah, alat dan bahan.","Langkah, alat dan bahan, penutup, tujuan.","Alat dan bahan, penutup, tujuan, langkah."],"Tujuan → alat & bahan → langkah → penutup.","📝"],
+["Kalimat yang menggunakan partikel -lah secara tepat adalah ....",["Lipatlah kertas dengan rapi!","Lipat lah kertas dengan rapi!","Kertas itu berwarna putih.","Saya membeli kertas."],"Partikel -lah ditulis serangkai.","✏️"],
+["Manakah kalimat yang menyatakan saran?",["Sebaiknya gunakan kembali kertas yang masih bersih.","Kertas berada di meja.","Jangan berlari di dalam kelas!","Ambil buku itu!"],"“Sebaiknya” menyatakan saran.","💡"],
+["Manakah kalimat larangan?",["Jangan membuang sampah ke sungai!","Mari kita membersihkan halaman.","Botol itu berwarna biru.","Siapkan kotak bekas."],"“Jangan” menyatakan larangan.","🚫"],
+SEQ("Susun langkah pembuatan pembatas buku berikut agar runtut.",["Hias karton dengan gambar.","Siapkan selembar karton bekas yang bersih.","Potong karton berbentuk persegi panjang dengan bantuan orang dewasa.","Gunakan pembatas untuk menandai halaman buku."],"B – C – A – D",["A – B – C – D","B – A – C – D","C – B – A – D"],"Siapkan → potong → hias → gunakan.","🔖"),
+["Kamu ingin membuat infografik petunjuk mencuci tangan. Informasi yang paling penting ditampilkan adalah ....",["Gambar tiap langkah dengan keterangan singkat sesuai urutannya.","Daftar nama semua teman sekelas.","Cerita panjang tentang sejarah sabun.","Gambar sabun tanpa petunjuk penggunaan."],"Infografik petunjuk perlu langkah berurutan.","🧼"],
+];
+
+/* ================= SUBJECTS (BAB) ================= */
+const SUBJECTS=[
+{id:"b1",name:"Bab 1 · Belajar Bercerita",icon:"📚",col:"--c-bi",lang:"id-ID",src:"Smart Book Bahasa Indonesia 4 · hlm. 1, 15–21",boss:["🧙","Penyihir Cerita"],chapters:[
+ {id:"b1a",name:"Unsur Cerita",sub:"Tokoh, watak, latar, alur, amanat · Kelinci dan Kura-kura",qs:BAB1A},
+ {id:"b1b",name:"Asesmen Bab 1 · Bagian 1",sub:"Tom, Willi, dan Mia · Masalah, watak, amanat, latar",qs:BAB1B},
+ {id:"b1c",name:"Asesmen Bab 1 · Bagian 2",sub:"Helen, Timmy, Aulia & Betty, Festival Budaya",qs:BAB1C}]},
+{id:"b2",name:"Bab 2 · Selamatkan Bumi",icon:"🌍",col:"--c-sc",lang:"id-ID",src:"Smart Book Bahasa Indonesia 4 · hlm. 23, 30, 39–45",boss:["🏭","Monster Polusi"],chapters:[
+ {id:"b2a",name:"Gagasan Pokok & Fakta",sub:"Hemat listrik, ramah lingkungan, bahan bakar minyak",qs:BAB2A},
+ {id:"b2b",name:"Struktur Teks Eksposisi",sub:"Hama, serangga, energi matahari, angin, mikrohidro",qs:BAB2B},
+ {id:"b2c",name:"Kebahasaan Eksposisi",sub:"Panel surya · Konjungsi, kata rujukan, fakta & opini",qs:BAB2C}]},
+{id:"b3",name:"Bab 3 · Jaga Tubuh dan Jiwa",icon:"💪",col:"--c-pp",lang:"id-ID",src:"Smart Book Bahasa Indonesia 4 · hlm. 49, 64–70",boss:["🍬","Raja Gula"],chapters:[
+ {id:"b3a",name:"Pendapat & Sanggahan",sub:"Rencana liburan, pemeriksaan kesehatan, rasa cemas",qs:BAB3A},
+ {id:"b3b",name:"Teks Argumentasi",sub:"Gawai, Germas, air putih, gula berlebihan",qs:BAB3B}]},
+{id:"b4",name:"Bab 4 · Utak-atik Kreasi",icon:"✂️",col:"--c-ma",lang:"id-ID",src:"Smart Book Bahasa Indonesia 4 · hlm. 73, 85–94",boss:["🧩","Robot Kacau"],chapters:[
+ {id:"b4a",name:"Teks Petunjuk 1",sub:"Kipas kertas, kompos, kincir angin, poster, galon bekas",qs:BAB4A},
+ {id:"b4b",name:"Teks Petunjuk 2",sub:"Kincir angin, lemon, lampu kaleng · Kalimat perintah & larangan",qs:BAB4B}]},
+];
+
+const SUB=Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
+const STATIC_COUNT=SUBJECTS.reduce((n,s)=>n+s.chapters.reduce((m,c)=>m+c.qs.length,0),0);
+
+/* ================= SAVE ================= */
+const SAVE_KEY='kuisBIK4_v1',PROF_KEY='kuisBIK4_profiles',SESS_KEY='kuisBIK4_session';
+const DEF=()=>({name:'',avatar:'🦁',xp:0,coins:20,stars:{},stats:{},stickers:[],badges:[],power:{fifty:3,heart:2},daily:{date:'',count:0,claimed:false},dailyDone:0,wrong:[],best:{},bossWins:{},grandWin:false,totalCorrect:0,totalAnswered:0,maxStreak:0,seen:{},played:{},games:0,fixed:0,sound:true,voice:true});
+/* Akun: nama unik + PIN. Progres disimpan di database artifact (lintas perangkat) bila tersedia,
+   dan selalu disalin ke browser ini sebagai cadangan. */
+let S=DEF(),ACC=null,DB=null,dbReady=false,cloudOK=false;
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const normU=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+async function hashPin(u,pin){const t=`kuisjuara:${u}:${pin}`;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}}
+function localProfiles(){return lsGet(PROF_KEY)||{}}
+function connectDB(){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;DB=v;dbReady=true;res(v)}};setTimeout(()=>fin(null),8000);let tries=0;(function tryUse(){if(window.claude&&typeof window.claude.use==='function'){window.claude.use('db').then(fin,()=>fin(null))}else if(tries++<15){setTimeout(tryUse,100)}else fin(null)})()})}
+const dbP=connectDB();
+async function fetchAccount(u){await dbP;let cloud=null,local=localProfiles()[u]||null;
+ if(DB){try{const snap=await DB.doc('players/'+u).get();if(snap.exists)cloud=snap.data;cloudOK=true}catch(e){cloudOK=false}}
+ if(cloud&&local)return (local.updated||0)>(cloud.updated||0)&&local.pin===cloud.pin?local:cloud;
+ return cloud||local}
+let saveTimer=null,saving=false,dirty=false;
+function save(){if(!ACC)return;S.updated=Date.now();const rec={u:ACC.u,pin:ACC.pin,updated:S.updated,data:S};const all=localProfiles();all[ACC.u]=rec;lsSet(PROF_KEY,all);dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,1200)}
+async function flush(){clearTimeout(saveTimer);if(!dirty||!ACC||!DB)return;if(saving){saveTimer=setTimeout(flush,800);return}saving=true;dirty=false;
+ try{await DB.doc('players/'+ACC.u).set({u:ACC.u,pin:ACC.pin,updated:S.updated,data:S});cloudOK=true;setSync('☁️ Tersimpan')}catch(e){cloudOK=false;dirty=true;setSync(e&&e.code==='not_granted'?'💾 Tersimpan di perangkat ini':'💾 Disimpan di perangkat, cloud belum terhubung')}
+ saving=false;if(dirty)saveTimer=setTimeout(flush,3000)}
+function setSync(t){const el=document.getElementById('sync');if(el)el.textContent=t}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+function startSession(u,pin,data){const old=lsGet(SAVE_KEY);if(old&&old.games&&data&&!data.games){data=Object.assign({},old,{name:data.name||old.name});try{localStorage.removeItem(SAVE_KEY)}catch(e){}}ACC={u,pin};S=Object.assign(DEF(),data||{});S.name=S.name||u;lsSet(SESS_KEY,{u,pin});save()}
+function logout(){flush();ACC=null;S=DEF();G=null;try{localStorage.removeItem(SESS_KEY)}catch(e){}go('login')}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function ensureDaily(){if(S.daily.date!==today())S.daily={date:today(),count:0,claimed:false}}
+const DAILY_GOAL=20;
+
+/* ================= LEVELS, BADGES, SHOP ================= */
+function lvInfo(xp){let L=1,need=100,acc=0;while(xp>=acc+need){acc+=need;L++;need=100+50*(L-1)}return {L,cur:xp-acc,need}}
+const TITLES=[[1,'Murid Baru'],[3,'Penjelajah Cilik'],[5,'Anak Pintar'],[8,'Juara Kelas'],[11,'Bintang Sekolah'],[15,'Legenda Ilmu']];
+const titleOf=L=>TITLES.filter(t=>L>=t[0]).pop()[1];
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const maxStars=()=>SUBJECTS.reduce((n,s)=>n+s.chapters.length*3,0);
+const BADGES=[
+ {id:'first',i:'🎒',n:'Langkah Pertama',d:'Selesaikan kuis pertamamu',c:()=>S.games>=1},
+ {id:'perfect',i:'💯',n:'Nilai Sempurna',d:'Benar semua di satu level',c:r=>r&&r.mode==='level'&&r.correct===r.total},
+ {id:'streak5',i:'🔥',n:'Api Semangat',d:'5 jawaban benar berturut-turut',c:()=>S.maxStreak>=5},
+ {id:'streak10',i:'⚡',n:'Tak Terbendung',d:'10 jawaban benar berturut-turut',c:()=>S.maxStreak>=10},
+ {id:'explorer',i:'🧭',n:'Penjelajah',d:'Bermain di keempat bab',c:()=>Object.keys(S.played).length>=4},
+ {id:'c50',i:'🎯',n:'50 Benar',d:'Kumpulkan 50 jawaban benar',c:()=>S.totalCorrect>=50},
+ {id:'c200',i:'🏅',n:'200 Benar',d:'Kumpulkan 200 jawaban benar',c:()=>S.totalCorrect>=200},
+ {id:'c500',i:'👑',n:'500 Benar',d:'Kumpulkan 500 jawaban benar',c:()=>S.totalCorrect>=500},
+ {id:'stars30',i:'🌟',n:'Kolektor Bintang',d:'Kumpulkan 30 bintang',c:()=>totalStars()>=30},
+ {id:'boss1',i:'🗡️',n:'Pemberani',d:'Kalahkan 1 monster',c:()=>Object.keys(S.bossWins).length>=1},
+ {id:'boss4',i:'🏆',n:'Penakluk Monster',d:'Kalahkan monster di 4 bab',c:()=>Object.keys(S.bossWins).length>=4},
+ {id:'grand',i:'🎓',n:'Siap Ujian!',d:'Menangkan Ujian Akhir',c:()=>S.grandWin},
+ {id:'blitz10',i:'🚀',n:'Secepat Kilat',d:'10 benar dalam Tantangan Kilat',c:()=>Object.values(S.best).some(v=>v>=10)},
+ {id:'fix10',i:'💪',n:'Pantang Menyerah',d:'Perbaiki 10 soal yang pernah salah',c:()=>S.fixed>=10},
+ {id:'daily',i:'📅',n:'Rajin Berlatih',d:'Selesaikan misi harian',c:()=>S.dailyDone>=1},
+ {id:'sticker5',i:'📒',n:'Kolektor Stiker',d:'Punya 5 stiker',c:()=>S.stickers.length>=5},
+];
+const STICKERS=[['🐢',20],['🍉',20],['🍩',25],['🎈',25],['🐼',30],['🦊',30],['🦋',30],['🐧',30],['🌟',35],['🦜',35],['🌈',40],['🐬',40],['🐙',40],['🚂',45],['🎸',45],['🦁',50],['🦖',60],['🚀',60],['🏰',70],['🪐',70],['🦄',80],['🐉',100],['👑',120],['🏆',150]];
+const POWERS=[{id:'fifty',i:'✂️',n:'50:50',d:'Buang jawaban salah',p:15},{id:'heart',i:'❤️',n:'Hati Ekstra',d:'Tambah 1 nyawa',p:20}];
+const AVATARS=['🦁','🐯','🐼','🐨','🐰','🦊','🐸','🐵','🦄','🐧','🐱','🐶'];
+function checkBadges(r){const nw=[];for(const b of BADGES){if(!S.badges.includes(b.id)&&b.c(r)){S.badges.push(b.id);nw.push(b)}}if(nw.length)save();return nw}
+
+/* ================= AUDIO + SPEECH + FX ================= */
+let AC;
+function tone(f,d,type='sine',t0=0,vol=.12){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const sfx={ok(){tone(660,.12,'triangle');tone(990,.2,'triangle',.1)},no(){tone(200,.3,'sawtooth',0,.06)},coin(){tone(988,.08,'square',0,.05);tone(1319,.16,'square',.07,.05)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',i*.12))},tap(){tone(520,.05,'sine',0,.05)},hit(){tone(140,.18,'square',0,.07)}};
+function clean(t){return String(t).replace(/<[^>]+>/g,' ').replace(/\p{Extended_Pictographic}|️|‍/gu,'').replace(/…/g,' ... ').replace(/_/g,' ').replace(/ \? /g,' ... ').replace(/−/g,' minus ').replace(/→/g,', ').replace(/[“”]/g,'')}
+function speak(text,lang){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean(text));u.lang=lang;u.rate=.88;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function sayQ(q){let t=q.q;if(q.v&&q.v.includes('class="story"'))t=clean(q.v)+'. '+t;if(!q.html)t+='. '+q.opts.join(q.lang==='id-ID'?', atau, ':', or, ');speak(t,q.lang)}
+const fx=document.getElementById('fx');
+function confetti(n=140){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=fx.getContext('2d');fx.width=innerWidth;fx.height=innerHeight;const cs=getComputedStyle(document.documentElement),cols=['--c-bi','--c-pp','--c-sc','--c-ma','--gold'].map(k=>cs.getPropertyValue(k).trim());const P=Array.from({length:n},()=>({x:Math.random()*fx.width,y:-20-Math.random()*fx.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,r:5+Math.random()*6,c:pick(cols),a:Math.random()*6}));let t=0;cancelAnimationFrame(confetti.raf);(function f(){c.clearRect(0,0,fx.width,fx.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.12;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);c.restore()});if(t++<220)confetti.raf=requestAnimationFrame(f);else c.clearRect(0,0,fx.width,fx.height)})()}
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.getElementById('toast').appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ================= QUESTION BUILDING ================= */
+function toRuntime(x,sub,ch,key){const it=Array.isArray(x)?{q:x[0],o:x[1],e:x[2],v:x[3]}:x;const correct=it.o[0];let opts,tf=false;
+ if(it.o.length===2&&((it.o.includes('Benar')&&it.o.includes('Salah'))||(it.o.includes('True')&&it.o.includes('False')))){opts=it.o.includes('Benar')?['Benar','Salah']:['True','False'];tf=true}
+ else if(it.fixed)opts=it.fixed.slice();else opts=shuffle(it.o);
+ return {q:it.q,v:it.v||'',opts,ans:opts.indexOf(correct),e:it.e||'',html:!!it.html,tf,fx:tf||!!it.fixed,lang:sub.lang,sid:sub.id,cid:ch.id,key}}
+function roundQs(sub,ch,n){const out=[],seen=new Set(),add=r=>{const k=r.q+'|'+r.v+'|'+r.opts.join();if(seen.has(k))return;seen.add(k);out.push(r)};
+ const st=ch.qs.map((x,i)=>({x,i,s:(S.seen[`${sub.id}.${ch.id}.${i}`]||0)+Math.random()})).sort((a,b)=>a.s-b.s);
+ const nS=ch.gen?Math.min(st.length,Math.round(n*.3)):Math.min(st.length,n);
+ st.slice(0,nS).forEach(o=>add(toRuntime(o.x,sub,ch,`${sub.id}.${ch.id}.${o.i}`)));
+ let g=0;while(out.length<n&&ch.gen&&g++<300)add(toRuntime(ch.gen(),sub,ch,`${sub.id}.${ch.id}.g`));
+ return shuffle(out)}
+function oneQ(sub,ch){if(ch.gen&&(!ch.qs.length||Math.random()<.7))return toRuntime(ch.gen(),sub,ch,`${sub.id}.${ch.id}.g`);const i=R(0,ch.qs.length-1);return toRuntime(ch.qs[i],sub,ch,`${sub.id}.${ch.id}.${i}`)}
+function mixQs(subs,n){const out=[],seen=new Set();let g=0;while(out.length<n&&g++<n*30){const sub=subs.length>1?subs[out.length%subs.length]:subs[0],r=oneQ(sub,pick(sub.chapters)),k=r.q+'|'+r.v+'|'+r.opts.join();if(seen.has(k))continue;seen.add(k);out.push(r)}return subs.length>1?shuffle(out):out}
+
+/* ================= GAME ================= */
+let G=null,screen='home';
+const app=document.getElementById('app');
+function go(s,arg){screen=s;try{speechSynthesis.cancel()}catch(e){}if(G&&G.timer&&s!=='quiz'){clearInterval(G.timer)}({home:renderHome,subject:renderSubject,quiz:renderQuiz,shop:renderShop,badges:renderBadges,report:renderReport,onboard:renderOnboard,login:renderLogin})[s](arg);window.scrollTo(0,0)}
+function startGame(mode,o={}){let qs,sub=o.sid?SUB[o.sid]:null,ch=null,hearts=3;
+ if(mode==='level'){ch=sub.chapters.find(c=>c.id===o.cid);qs=roundQs(sub,ch,10)}
+ else if(mode==='boss')qs=mixQs([sub],15);
+ else if(mode==='grand'){qs=mixQs(SUBJECTS,20);hearts=5}
+ else if(mode==='blitz'){qs=mixQs([sub],80);hearts=Infinity}
+ else if(mode==='review'){qs=shuffle(S.wrong).slice(0,10).map(q=>{const c={...q};if(!c.fx){const cor=c.opts[c.ans];c.opts=shuffle(c.opts);c.ans=c.opts.indexOf(cor)}return c});hearts=Infinity}
+ if(!qs.length){toast('Belum ada soal di sini');return}
+ const hp=mode==='boss'?11:mode==='grand'?15:0;
+ G={mode,sub,ch,qs,i:0,hearts,maxHearts:hearts,correct:0,answered:0,streak:0,coins:0,xp:0,wrongs:[],locked:false,cut:[],bossHp:hp,bossMax:hp,time:60,timer:null,lvUp:0};
+ qs.forEach(q=>S.played[q.sid]=true);if(mode!=='blitz')saveCur();else save();
+ if(mode==='blitz')G.timer=setInterval(()=>{G.time--;const b=document.querySelector('.bar.time i');if(b)b.style.width=Math.max(0,G.time/60*100)+'%';const tl=document.getElementById('tleft');if(tl)tl.textContent=Math.max(0,G.time);if(G.time<=0){clearInterval(G.timer);finish()}},1000);
+ go('quiz')}
+function subjOfQ(q){return SUB[q.sid]}
+function renderQuiz(){const q=G.qs[G.i],sub=subjOfQ(q),ch=sub.chapters.find(c=>c.id===q.cid);
+ const prog=G.mode==='blitz'?`<div class="bar time" aria-label="Sisa waktu"><i style="width:${G.time/60*100}%"></i></div><span class="pill">⏱️ <span id="tleft">${G.time}</span></span>`
+  :(G.mode==='boss'||G.mode==='grand')?`<div class="bar hp" aria-label="Nyawa monster"><i style="width:${G.bossHp/G.bossMax*100}%"></i></div>`
+  :`<div class="bar" aria-label="Kemajuan"><i style="width:${G.i/G.qs.length*100}%"></i></div><span class="pill">${G.i+1}/${G.qs.length}</span>`;
+ const hearts=isFinite(G.hearts)?`<span class="hearts" aria-label="${G.hearts} nyawa">${'❤️'.repeat(Math.max(0,G.hearts))}${'🤍'.repeat(Math.max(0,G.maxHearts-G.hearts))}</span>`:'';
+ const boss=(G.mode==='boss'||G.mode==='grand')?(()=>{const b=G.mode==='grand'?['🐉','Naga Ujian Akhir']:G.sub.boss;return `<div class="boss" id="boss"><span class="be">${b[0]}</span><div><h3>${b[1]}</h3><span class="muted small">Sisa nyawa monster: ${G.bossHp} · jawab benar untuk menyerang!</span></div></div>`})():'';
+ const short=q.html||q.opts.every(o=>o.length<=12);
+ const lbl=o=>q.tf?(o==='Benar'||o==='True'?'✅ ':'❌ ')+o:o;
+ const canFifty=!q.tf&&q.opts.length>=3&&!G.cut.length&&S.power.fifty>0;
+ app.innerHTML=`<div class="qtop" style="--c:var(${sub.col})"><button class="icon" data-a="quit" aria-label="Keluar">✕</button>${prog}${hearts}</div>
+ ${boss}
+ <div class="qmeta"><span class="chip" style="--c:var(${sub.col})">${sub.icon} ${esc(G.mode==='level'?ch.name:sub.name)}</span><span class="row"><span class="combo ${G.streak>=3?'pop':''}">${G.streak>=2?'🔥 x'+G.streak:''}</span><span class="pill">🪙 +${G.coins}</span></span></div>
+ <div class="qcard" style="--c:var(${sub.col})">
+  ${q.tf?`<span class="tflabel">${q.lang==='id-ID'?'Benar atau Salah?':'True or False?'}</span>`:''}
+  <div class="qhead"><div class="qtext ${q.q.length>90?'long':''}">${esc(q.q)}</div><button class="icon speak" data-a="speak" aria-label="Bacakan soal">🔊</button></div>
+  <div class="vis">${q.v}</div>
+  <div class="opts ${short?'two':''}">${q.opts.map((o,i)=>`<button class="opt ${G.cut.includes(i)?'gone':''}" data-a="ans" data-i="${i}">${q.html?o:esc(lbl(o))}</button>`).join('')}</div>
+ </div>
+ ${G.mode==='blitz'?'':`<div class="powers"><button class="pw" data-a="p50" ${canFifty?'':'disabled'}>✂️ 50:50 · ${S.power.fifty}</button>${isFinite(G.hearts)?`<button class="pw" data-a="pheart" ${S.power.heart>0&&G.hearts<G.maxHearts+2?'':'disabled'}>❤️ +1 · ${S.power.heart}</button>`:''}</div>`}`;
+ if(S.voice)setTimeout(()=>sayQ(q),250)}
+function answer(i){if(G.locked)return;G.locked=true;const q=G.qs[G.i],ok=i===q.ans,sub=subjOfQ(q);ensureDaily();
+ const sk=q.sid+'.'+q.cid;S.stats[sk]=S.stats[sk]||{a:0,c:0};S.stats[sk].a++;S.totalAnswered++;G.answered++;
+ if(!q.key.endsWith('.g'))S.seen[q.key]=(S.seen[q.key]||0)+1;
+ const before=lvInfo(S.xp).L;
+ if(ok){G.correct++;G.streak++;S.stats[sk].c++;S.totalCorrect++;S.daily.count++;const xp=10+(G.streak>=3?5:0),c=2+(G.streak>=3?1:0);G.xp+=xp;G.coins+=c;S.xp+=xp;S.coins+=c;if(G.streak>S.maxStreak)S.maxStreak=G.streak;
+  if(G.mode==='review'){const k=q.q+'|'+q.v;const n=S.wrong.length;S.wrong=S.wrong.filter(w=>w.q+'|'+w.v!==k);if(S.wrong.length<n)S.fixed++}
+  if(G.bossMax){G.bossHp--;sfx.hit()}
+  sfx.ok()}
+ else{G.streak=0;if(isFinite(G.hearts))G.hearts--;G.wrongs.push(q);const k=q.q+'|'+q.v;if(!S.wrong.some(w=>w.q+'|'+w.v===k)){S.wrong.push(q);if(S.wrong.length>40)S.wrong.shift()}if(G.mode==='blitz')G.time=Math.max(0,G.time-3);sfx.no()}
+ const after=lvInfo(S.xp).L;if(after>before){G.lvUp=after;setTimeout(()=>{sfx.win();toast(`⬆️ Naik ke Level ${after}!`)},300)}
+ if(S.daily.count===DAILY_GOAL&&ok)setTimeout(()=>toast('📅 Misi harian selesai! Ambil hadiahmu di beranda.'),500);
+ if(G.mode!=='blitz')S.cur=serG();save();checkBadges(null).forEach((b,j)=>setTimeout(()=>{toast(`${b.i} Lencana baru: ${b.n}`);sfx.coin()},700+j*400));
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('ok');if(j===i&&!ok)b.classList.add('no')});
+ const bossEl=document.getElementById('boss');if(ok&&bossEl){bossEl.classList.add('hit');const bar=document.querySelector('.bar.hp i');if(bar)bar.style.width=G.bossHp/G.bossMax*100+'%'}
+ const h=document.querySelector('.hearts');if(h&&isFinite(G.hearts))h.innerHTML='❤️'.repeat(Math.max(0,G.hearts))+'🤍'.repeat(Math.max(0,G.maxHearts-G.hearts));
+ if(G.mode==='blitz'){setTimeout(next,ok?450:1300);return}
+ const praise=q.lang==='id-ID'?['Hebat!','Pintar!','Keren!','Mantap!','Luar biasa!','Jawabanmu tepat!']:['Great job!','Well done!','Super!','Brilliant!','Awesome!','You got it!'];
+ const sorry=q.lang==='id-ID'?['Belum tepat. Ayo pelajari!','Hampir! Lihat jawabannya, ya.','Tidak apa-apa, kamu sedang belajar!']:['Not quite. Let’s learn!','Almost! Look at the answer.','That’s okay, keep going!'];
+ const corr=q.html?'<br>'+q.opts[q.ans]:'<b>'+esc(q.opts[q.ans])+'</b>';
+ const sh=document.createElement('div');sh.className='sheet'+(ok?'':' bad');sh.setAttribute('role','status');
+ sh.innerHTML=`<div class="sheet-in"><div class="msg">${ok?'🎉 '+pick(praise)+(G.streak>=3?` 🔥x${G.streak}`:''):'💡 '+pick(sorry)}</div>${ok?(q.e?`<div class="exp">${esc(q.e)}</div>`:''):`<div class="exp">${q.lang==='id-ID'?'Jawaban yang benar':'The correct answer'}: ${corr}${q.e?'<br>'+esc(q.e):''}</div>`}<button class="btn big" data-a="next" style="--c:${ok?'var(--good)':'var(--bad)'}" id="nextBtn">${q.lang==='id-ID'?'Lanjut':'Next'} ➜</button></div>`;
+ document.body.appendChild(sh);setTimeout(()=>{const nb=document.getElementById('nextBtn');if(nb)nb.focus({preventScroll:true})},50)}
+function serG(){if(!G||G.mode==='blitz'||G.done)return null;const o={};['mode','qs','i','hearts','maxHearts','correct','answered','streak','coins','xp','wrongs','bossHp','bossMax','lvUp'].forEach(k=>o[k]=G[k]);o.hearts=isFinite(G.hearts)?G.hearts:-1;o.maxHearts=isFinite(G.maxHearts)?G.maxHearts:-1;o.i=G.locked?G.i+1:G.i;o.sid=G.sub?G.sub.id:null;o.cid=G.ch?G.ch.id:null;o.at=Date.now();return o}
+function saveCur(){S.cur=serG();save()}
+function resumeGame(){const c=S.cur;if(!c)return;const sub=c.sid?SUB[c.sid]:null;G=Object.assign({},c,{sub,ch:sub&&c.cid?sub.chapters.find(x=>x.id===c.cid):null,hearts:c.hearts<0?Infinity:c.hearts,maxHearts:c.maxHearts<0?Infinity:c.maxHearts,locked:false,cut:[],time:60,timer:null,done:false});
+ const over=G.i>=G.qs.length||(isFinite(G.hearts)&&G.hearts<=0)||(G.bossMax&&G.bossHp<=0);if(over){finish();return}go('quiz')}
+function curLabel(c){const sub=c.sid?SUB[c.sid]:null,ch=sub&&c.cid?sub.chapters.find(x=>x.id===c.cid):null;return c.mode==='grand'?'Ujian Akhir: Naga Ujian':c.mode==='review'?'Ulangi Soal Salah':c.mode==='boss'?`Monster ${sub?sub.name:''}`:`${sub?sub.name:''} · ${ch?ch.name:''}`}
+function next(){document.querySelectorAll('.sheet').forEach(s=>s.remove());if(!G)return;G.locked=false;G.cut=[];G.i++;
+ if(G.mode==='blitz'&&G.i>=G.qs.length-2)G.qs.push(...mixQs([G.sub],30));
+ const over=G.i>=G.qs.length||(isFinite(G.hearts)&&G.hearts<=0)||(G.bossMax&&G.bossHp<=0)||(G.mode==='blitz'&&G.time<=0);
+ if(over)finish();else renderQuiz()}
+function finish(){if(!G||G.done)return;G.done=true;clearInterval(G.timer);document.querySelectorAll('.sheet').forEach(s=>s.remove());
+ const m=G.mode,r={mode:m,correct:G.correct,answered:G.answered,total:G.qs.length,wrongs:G.wrongs,xp:G.xp,coins:G.coins,stars:0,bonus:0,win:false};
+ if(m==='level'){const p=G.correct/G.qs.length;r.stars=p>=.9?3:p>=.7?2:p>=.5?1:0;const k=G.sub.id+'.'+G.ch.id;if(r.stars>(S.stars[k]||0)){S.stars[k]=r.stars;r.newBest=true}r.bonus=r.stars*5+(G.correct===G.qs.length?10:0);r.out=G.hearts<=0}
+ if(m==='boss'||m==='grand'){r.win=G.bossHp<=0;if(r.win){r.bonus=m==='boss'?30:60;if(m==='boss')S.bossWins[G.sub.id]=true;else S.grandWin=true}}
+ if(m==='blitz'){r.total=G.answered;if(G.correct>(S.best[G.sub.id]||0)){S.best[G.sub.id]=G.correct;r.record=true}r.bonus=Math.floor(G.correct/2)}
+ if(m==='review')r.total=G.answered;
+ S.coins+=r.bonus;S.games++;if(m!=='blitz')S.cur=null;save();r.badges=checkBadges(r);r.lvUp=G.lvUp;renderResult(r)}
+function renderResult(r){screen='result';const sub=G.sub,good=r.win||r.stars>=2||(r.mode==='blitz'&&r.correct>=5)||(r.mode==='review'&&r.correct>=r.total/2);
+ let big='💪',title='Ayo coba lagi!',line='Setiap latihan membuatmu makin pintar.';
+ if(r.mode==='level'){if(r.stars===3){big='🏆';title='Luar biasa!'}else if(r.stars===2){big='🎉';title='Hebat!'}else if(r.stars===1){big='👍';title='Bagus!'}line=r.out?'Nyawamu habis. Pelajari jawaban di bawah, lalu coba lagi!':`Kamu menjawab ${r.correct} dari ${r.total} soal dengan benar.`}
+ if(r.mode==='boss'||r.mode==='grand'){const b=r.mode==='grand'?['🐉','Naga Ujian Akhir']:sub.boss;big=r.win?'🏆':b[0];title=r.win?`${b[1]} kalah!`:`${b[1]} masih kuat!`;line=r.win?'Kamu pemberani! Monster berhasil dikalahkan.':'Latih lagi level-levelnya, lalu tantang monster ini lagi.'}
+ if(r.mode==='blitz'){big='🚀';title=r.record?'Rekor baru!':'Waktu habis!';line=`${r.correct} jawaban benar dalam 60 detik.`}
+ if(r.mode==='review'){big='💪';title='Latihan selesai!';line=`${r.correct} soal berhasil kamu perbaiki.`}
+ const stars=r.mode==='level'?`<div class="bigstars" aria-label="${r.stars} bintang">${[0,1,2].map(i=>i<r.stars?`<b style="animation-delay:${.2+i*.25}s">★</b>`:'★').join('')}</div>`:'';
+ const again=r.mode==='level'?`data-a="play" data-sid="${sub.id}" data-cid="${G.ch.id}"`:r.mode==='review'?'data-a="review"':r.mode==='grand'?'data-a="grand"':`data-a="${r.mode}" data-sid="${sub.id}"`;
+ app.innerHTML=`<div class="card res" style="display:flex;flex-direction:column;gap:14px">
+  <div class="bigE">${big}</div><h1>${esc(title)}</h1>${stars}<p class="muted">${esc(line)}</p>
+  <div class="tiles"><div class="tile"><b>${r.correct}/${r.mode==='blitz'||r.mode==='review'?r.answered:r.total}</b><span>Benar</span></div><div class="tile"><b>+${r.xp}</b><span>XP</span></div><div class="tile"><b>+${r.coins+r.bonus}</b><span>Koin 🪙</span></div></div>
+  ${r.lvUp?`<div class="newb"><div><span>⬆️</span><div><b>Naik ke Level ${r.lvUp}!</b><br><span class="muted small">Gelar baru: ${titleOf(r.lvUp)}</span></div></div></div>`:''}
+  ${r.badges.length?`<div class="newb">${r.badges.map(b=>`<div><span>${b.i}</span><div><b>Lencana baru: ${b.n}</b><br><span class="muted small">${b.d}</span></div></div>`).join('')}</div>`:''}
+  <div class="row" style="justify-content:center"><button class="btn" ${again} style="--c:var(${sub?sub.col:'--c-ma'})">🔁 Main lagi</button>${sub?`<button class="btn ghost" data-a="subject" data-sid="${sub.id}">🗺️ Pilih level</button>`:''}<button class="btn ghost" data-a="home">🏠 Beranda</button></div>
+ </div>
+ ${r.wrongs.length?`<h2>📝 Ayo pelajari lagi</h2><div class="recap">${r.wrongs.map(q=>`<div><div>${esc(q.q)}</div><div class="a">✅ ${q.html?q.opts[q.ans]:esc(q.opts[q.ans])}</div>${q.e?`<div class="muted small">${esc(q.e)}</div>`:''}</div>`).join('')}</div>`:''}`;
+ if(good){confetti();sfx.win()}G=null}
+
+/* ================= SCREENS ================= */
+function starStr(n){return `<span class="stars">${[0,1,2].map(i=>i<n?'<b>★</b>':'★').join('')}</span>`}
+function subjStars(s){return s.chapters.reduce((n,c)=>n+(S.stars[s.id+'.'+c.id]||0),0)}
+function renderHome(){if(!ACC){screen='login';return renderLogin()}ensureDaily();const li=lvInfo(S.xp),d=S.daily;
+ app.innerHTML=`<div class="card player"><div class="ava">${S.avatar}</div><div style="min-width:0"><div class="lv">Halo, ${esc(S.name)}!</div><div class="small"><span class="acct">🔑 ${esc(ACC.u)}</span><br><span class="muted" id="sync">${DB?(cloudOK?'☁️ Tersimpan':'☁️ Menyimpan…'):'💾 Tersimpan di perangkat ini'}</span></div><div class="muted small">Level ${li.L} · ${titleOf(li.L)}</div><div class="xpbar" aria-label="XP"><i style="width:${li.cur/li.need*100}%"></i></div><div class="muted small">${li.cur}/${li.need} XP menuju level ${li.L+1}</div></div>
+  <div class="stack"><div class="row"><span class="pill">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}</span></div><div class="row"><button class="icon" data-a="tSound" aria-label="Suara efek">${S.sound?'🔔':'🔕'}</button><button class="icon" data-a="tVoice" aria-label="Bacakan soal otomatis">${S.voice?'🗣️':'🤐'}</button><button class="icon" data-a="logout" aria-label="Keluar akun">🚪</button></div></div></div>
+ ${S.cur?`<div class="card resume"><span style="font-size:2.2rem">⏸️</span><div class="grow"><h3>Lanjutkan kuis</h3><p class="muted small">${esc(curLabel(S.cur))} · soal ${Math.min(S.cur.i+1,S.cur.qs.length)} dari ${S.cur.qs.length}</p></div><button class="btn" data-a="resume" style="--c:var(--c-sc)">▶️ Lanjut</button></div>`:''}
+ <div class="card mission"><span style="font-size:2.2rem">📅</span><div class="grow"><h3>Misi hari ini</h3><p class="muted small">Jawab benar ${DAILY_GOAL} soal → hadiah 50 koin</p><div class="xpbar"><i style="width:${Math.min(1,d.count/DAILY_GOAL)*100}%;background:var(--c-sc)"></i></div></div>
+  ${d.claimed?'<span class="pill">✅ Selesai</span>':d.count>=DAILY_GOAL?'<button class="btn" data-a="claim" style="--c:var(--c-sc)">🎁 Ambil</button>':`<span class="pill">${d.count}/${DAILY_GOAL}</span>`}</div>
+ <h2>Pilih bab</h2>
+ <div class="subjects">${SUBJECTS.map(s=>`<button class="subj" data-a="subject" data-sid="${s.id}" style="--c:var(${s.col})">${S.bossWins[s.id]?'<span class="bossmark" title="Monster dikalahkan">🏆</span>':''}<span class="ic">${s.icon}</span><span class="nm">${s.name}</span><span class="meta">⭐ ${subjStars(s)}/${s.chapters.length*3} · ${s.chapters.length} level</span></button>`).join('')}</div>
+ <div class="card grand"><span class="ic">🐉</span><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><h3>Ujian Akhir: Naga Ujian</h3><p class="small">20 soal campuran dari Bab 1–4. Latihan sebelum ujian!</p><div><button class="btn" data-a="grand">⚔️ Lawan Naga</button></div></div></div>
+ <div class="tools">
+  <button class="tool" data-a="shop"><span class="ic">🛍️</span>Toko & Album</button>
+  <button class="tool" data-a="badges"><span class="ic">🏅</span>Lencana<span class="muted small">${S.badges.length}/${BADGES.length}</span></button>
+  <button class="tool" data-a="review">${S.wrong.length?`<span class="badge-n">${S.wrong.length}</span>`:''}<span class="ic">📝</span>Ulangi Soal Salah</button>
+  <button class="tool" data-a="report"><span class="ic">👨‍👩‍👧</span>Laporan Orang Tua</button>
+ </div>
+ <p class="muted small" style="text-align:center">${STATIC_COUNT}+ soal · Bahasa Indonesia Kelas 4 · Smart Book Bahasa Indonesia 4, Bab 1–4</p>`}
+function renderSubject(sid){const s=SUB[sid];let lastG=null,n=0;
+ const lv=s.chapters.map(c=>{n++;const st=S.stars[s.id+'.'+c.id]||0,stat=S.stats[s.id+'.'+c.id];let h='';if(c.group&&c.group!==lastG){lastG=c.group;h+=`<div class="grp">${esc(c.group)}</div>`}
+  return h+`<button class="lvl" data-a="play" data-sid="${s.id}" data-cid="${c.id}" style="--c:var(${s.col})"><span class="node">${st===3?'👑':n}</span><div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.sub)}</div>${stat?`<div class="s">${Math.round(stat.c/stat.a*100)}% benar · ${stat.a} soal dijawab</div>`:''}</div>${starStr(st)}</button>`}).join('');
+ app.innerHTML=`<div class="topbar"><button class="icon" data-a="home" aria-label="Kembali">⬅️</button><div class="grow"></div><span class="pill">🪙 ${S.coins}</span></div>
+ <div class="hero" style="--c:var(${s.col})"><span class="ic">${s.icon}</span><div style="min-width:0"><h1>${s.name}</h1><div class="src">📚 ${esc(s.src)}</div><div class="src">⭐ ${subjStars(s)}/${s.chapters.length*3} bintang</div></div></div>
+ <div class="path">${lv}</div>
+ <h2>Tantangan</h2>
+ <div class="challenges">
+  <div class="card chal"><span class="ic">🚀</span><h3>Tantangan Kilat</h3><p class="muted small">Jawab sebanyak-banyaknya dalam 60 detik. Salah = −3 detik.</p><p class="small">Rekor: <b>${S.best[s.id]||0}</b> benar</p><div><button class="btn" data-a="blitz" data-sid="${s.id}" style="--c:var(--gold);color:#1C2A39">⚡ Mulai</button></div></div>
+  <div class="card chal"><span class="ic">${s.boss[0]}</span><h3>Monster: ${esc(s.boss[1])}</h3><p class="muted small">15 soal campuran dari bab ini. Jawab benar 11 kali sebelum 3 nyawamu habis!</p><p class="small">${S.bossWins[s.id]?'🏆 Sudah dikalahkan':'Belum dikalahkan'}</p><div><button class="btn" data-a="boss" data-sid="${s.id}" style="--c:var(${s.col})">⚔️ Lawan</button></div></div>
+ </div>`}
+function renderShop(){app.innerHTML=`<div class="topbar"><button class="icon" data-a="home" aria-label="Kembali">⬅️</button><h1 class="grow">Toko & Album</h1><span class="pill">🪙 ${S.coins}</span></div>
+ <p class="muted">Kumpulkan koin dengan menjawab benar. Tukar dengan alat bantu atau stiker untuk albummu!</p>
+ <h2>Alat bantu</h2><div class="grid3">${POWERS.map(p=>`<button class="item" data-a="buyP" data-id="${p.id}"><span class="ic">${p.i}</span>${p.n}<small>${p.d}<br>Punya: ${S.power[p.id]}</small><span class="pill">🪙 ${p.p}</span></button>`).join('')}</div>
+ <h2>Album stiker <span class="muted small">(${S.stickers.length}/${STICKERS.length})</span></h2>
+ <div class="grid3">${STICKERS.map(([e,p])=>S.stickers.includes(e)?`<div class="item own"><span class="ic">${e}</span><small>Milikku ✔</small></div>`:`<button class="item lock" data-a="buyS" data-e="${e}" data-p="${p}"><span class="ic">${e}</span><span class="pill">🪙 ${p}</span></button>`).join('')}</div>`}
+function renderBadges(){app.innerHTML=`<div class="topbar"><button class="icon" data-a="home" aria-label="Kembali">⬅️</button><h1 class="grow">Lencana</h1><span class="pill">🏅 ${S.badges.length}/${BADGES.length}</span></div>
+ <div class="grid3">${BADGES.map(b=>{const own=S.badges.includes(b.id);return `<div class="item ${own?'own':'lock'}"><span class="ic">${b.i}</span>${b.n}<small>${b.d}</small></div>`}).join('')}</div>`}
+function renderReport(){const weak=[];const blocks=SUBJECTS.map(s=>`<div class="card rep"><h3>${s.icon} ${s.name}</h3>${s.chapters.map(c=>{const st=S.stats[s.id+'.'+c.id],p=st?Math.round(st.c/st.a*100):null;if(st&&st.a>=5&&p<70)weak.push(`${s.name}: ${c.name}`);const col=p===null?'var(--line)':p>=80?'var(--good)':p>=60?'var(--gold)':'var(--bad)';return `<div class="rep-row"><span>${esc(c.name)} ${starStr(S.stars[s.id+'.'+c.id]||0)}</span><span class="b"><i style="width:${p||0}%;background:${col}"></i></span><span class="pc">${p===null?'–':p+'%'}</span></div>`}).join('')}</div>`).join('');
+ const acc=S.totalAnswered?Math.round(S.totalCorrect/S.totalAnswered*100):0;
+ app.innerHTML=`<div class="topbar"><button class="icon" data-a="home" aria-label="Kembali">⬅️</button><h1 class="grow">Laporan Orang Tua</h1></div>
+ <div class="tiles"><div class="tile"><b>${S.totalAnswered}</b><span>Soal dijawab</span></div><div class="tile"><b>${acc}%</b><span>Ketepatan</span></div><div class="tile"><b>${totalStars()}/${maxStars()}</b><span>Bintang</span></div></div>
+ ${weak.length?`<div class="weak"><h3>Perlu diulang (di bawah 70%)</h3><p class="small">${weak.map(esc).join('<br>')}</p></div>`:`<p class="muted">Topik yang ketepatannya di bawah 70% (minimal 5 soal) akan muncul di sini.</p>`}
+ ${blocks}
+ <div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>Akun</h3><p class="small">Nama akun: <b>${esc(ACC.u)}</b></p><p class="muted small">${DB?'Progres tersimpan otomatis di cloud. Masuk dengan nama akun dan PIN yang sama di perangkat lain untuk melanjutkan.':'Progres tersimpan otomatis di browser perangkat ini. Buka dengan nama akun dan PIN yang sama di perangkat ini untuk melanjutkan.'}</p><div class="row"><button class="btn ghost" data-a="onboard">✏️ Ganti avatar</button><button class="btn ghost" data-a="logout">🚪 Keluar akun</button></div></div>`}
+let pendingAv=null;
+function renderOnboard(){if(!ACC)return renderLogin();pendingAv=S.avatar;app.innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:14px;text-align:center"><div style="font-size:3.5rem">🎒✨</div><h1>Halo, ${esc(ACC.u)}!</h1><p class="muted">Akunmu siap. Tulis nama panggilanmu dan pilih teman petualang.</p>
+ <label for="nm" style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">Nama panggilan</label><input id="nm" class="field" maxlength="14" autocomplete="off" placeholder="Tulis namamu" value="${esc(S.name)}">
+ <div style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">Pilih teman petualangmu</div>
+ <div class="avatars">${AVATARS.map(a=>`<button class="avbtn ${a===pendingAv?'sel':''}" data-a="av" data-v="${a}" aria-label="Avatar ${a}">${a}</button>`).join('')}</div>
+ <button class="btn big" data-a="begin" style="--c:var(--c-sc)">🚀 Simpan & Mulai</button></div>`}
+let loginBusy=false;
+function renderLogin(msg){screen='login';const ses=lsGet(SESS_KEY)||{},profs=Object.keys(localProfiles());
+ app.innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:14px;text-align:center"><div style="font-size:3.5rem">🎒🔑</div><h1>Kuis Bahasa Indonesia Kelas 4</h1><p class="muted">Masuk dengan nama akunmu supaya bintang, koin, dan stikermu tersimpan. Belum punya akun? Tulis nama baru, akun langsung dibuat.</p>
+ <label for="lu" style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">Nama akun</label><input id="lu" class="field" maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="contoh: fayaaz" value="${esc(ses.u||'')}">
+ <label for="lp" style="font-family:var(--f-d);font-weight:700;font-size:1.2rem">PIN rahasia (4 angka)</label><input id="lp" class="field pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="••••">
+ <p class="small ${msg?'errmsg':'muted'}" id="lmsg">${msg?esc(msg):'Huruf kecil dan angka saja, 3–16 karakter. Ingat PIN-nya, ya! Minta orang tua mencatatnya.'}</p>
+ <button class="btn big" data-a="login" style="--c:var(--c-sc)" ${loginBusy?'disabled':''}>🚀 Masuk</button>
+ ${profs.length?`<div class="small muted">Akun di perangkat ini: ${profs.map(u=>`<button class="pill" data-a="pickU" data-u="${esc(u)}">${esc(u)}</button>`).join(' ')}</div>`:''}
+ <p class="muted small">${dbReady?(DB?'☁️ Progres disimpan di cloud, bisa dilanjutkan di perangkat lain.':'💾 Progres disimpan di browser perangkat ini.'):'Menghubungkan penyimpanan…'}</p></div>`;
+ if(!dbReady)dbP.then(()=>{if(screen==='login'&&!loginBusy){const u=document.getElementById('lu').value,pv=document.getElementById('lp').value;renderLogin(msg);document.getElementById('lu').value=u;document.getElementById('lp').value=pv}})}
+async function doLogin(){if(loginBusy)return;const uEl=document.getElementById('lu'),pEl=document.getElementById('lp'),m=document.getElementById('lmsg'),u=normU(uEl.value),pin=pEl.value.trim();
+ const err=t=>{m.textContent=t;m.className='small errmsg';sfx.no()};
+ if(u.length<3){uEl.classList.add('err');return err('Nama akun minimal 3 huruf/angka.')}
+ if(!/^\d{4}$/.test(pin)){pEl.classList.add('err');return err('PIN harus 4 angka.')}
+ loginBusy=true;m.textContent='Memeriksa akun…';m.className='small muted';
+ try{const h=await hashPin(u,pin),acc=await fetchAccount(u);
+  if(acc){if(acc.pin!==h){loginBusy=false;pEl.value='';pEl.classList.add('err');return err(`PIN untuk akun “${u}” salah. Coba lagi.`)}
+   startSession(u,h,acc.data);loginBusy=false;sfx.win();toast(`👋 Selamat datang kembali, ${S.name}!`);go('home');return}
+  // akun baru: klaim nama agar tidak dipakai orang lain
+  if(DB){try{const ref=DB.doc('players/'+u),l=await ref.acquire({holder:h,ttlMs:5000});if(!l.acquired){loginBusy=false;return err('Nama itu sedang dipakai. Coba sebentar lagi atau pilih nama lain.')}const again=await ref.get();if(again.exists){loginBusy=false;return err(`Nama “${u}” sudah dipakai. Masukkan PIN-nya atau pilih nama lain.`)}}catch(e){}}
+  startSession(u,h,{name:u.charAt(0).toUpperCase()+u.slice(1)});await flush();loginBusy=false;sfx.win();toast(`🎉 Akun “${u}” berhasil dibuat!`);go('onboard')}
+ catch(e){loginBusy=false;err('Belum bisa masuk. Periksa internet lalu coba lagi.')}}
+async function autoLogin(){const ses=lsGet(SESS_KEY);if(!ses||!ses.u||!ses.pin){go('login');return}app.innerHTML='<div class="card" style="text-align:center"><div style="font-size:3rem">⏳</div><h2>Memuat progresmu…</h2></div>';
+ const acc=await fetchAccount(ses.u);if(acc&&acc.pin===ses.pin){ACC={u:ses.u,pin:ses.pin};S=Object.assign(DEF(),acc.data||{});go('home')}else{try{localStorage.removeItem(SESS_KEY)}catch(e){}go('login')}}
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card">${html}</div>`;m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.appendChild(m);return m}
+
+/* ================= ACTIONS ================= */
+const A={
+ home:()=>go('home'),subject:d=>go('subject',d.sid),shop:()=>go('shop'),badges:()=>go('badges'),report:()=>go('report'),onboard:()=>go('onboard'),
+ play:d=>startGame('level',d),boss:d=>startGame('boss',d),blitz:d=>startGame('blitz',d),grand:()=>startGame('grand'),
+ review:()=>{if(!S.wrong.length){toast('Belum ada soal yang salah. Hebat! 🎉');return}startGame('review')},
+ ans:d=>answer(+d.i),next:()=>next(),speak:()=>{if(G)sayQ(G.qs[G.i])},
+ quit:()=>{const blitz=G&&G.mode==='blitz';modal(`<div style="font-size:2.5rem">⏸️</div><h2>${blitz?'Keluar dari tantangan?':'Istirahat dulu?'}</h2><p class="muted">${blitz?'Koin dan XP yang sudah didapat tetap tersimpan.':'Kuismu disimpan. Kamu bisa melanjutkannya nanti dari beranda, tanpa mengulang dari awal.'}</p><div class="row" style="justify-content:center"><button class="btn ghost" data-a="closeM">Lanjut main</button><button class="btn" data-a="doQuit" style="--c:var(--c-ma)">${blitz?'Keluar':'💾 Simpan & keluar'}</button></div>`)},
+ closeM:(d,b)=>b.closest('.modal').remove(),
+ doQuit:(d,b)=>{b.closest('.modal').remove();document.querySelectorAll('.sheet').forEach(s=>s.remove());if(G){clearInterval(G.timer);if(G.mode!=='blitz')S.cur=serG();save();flush()}G=null;go('home')},
+ resume:()=>resumeGame(),login:()=>doLogin(),logout:()=>logout(),
+ pickU:d=>{document.getElementById('lu').value=d.u;const p=document.getElementById('lp');p.value='';p.focus()},
+ p50:()=>{const q=G.qs[G.i];if(G.locked||G.cut.length||S.power.fifty<1||q.tf)return;const wr=shuffle(q.opts.map((_,i)=>i).filter(i=>i!==q.ans));G.cut=wr.slice(0,q.opts.length-2);S.power.fifty--;save();sfx.tap();renderQuiz()},
+ pheart:()=>{if(S.power.heart<1||!isFinite(G.hearts)||G.hearts>=G.maxHearts+2)return;S.power.heart--;G.hearts++;if(G.hearts>G.maxHearts)G.maxHearts=G.hearts;save();sfx.coin();if(!G.locked)renderQuiz();else{const h=document.querySelector('.hearts');if(h)h.innerHTML='❤️'.repeat(G.hearts)+'🤍'.repeat(G.maxHearts-G.hearts)}},
+ claim:()=>{ensureDaily();if(S.daily.claimed||S.daily.count<DAILY_GOAL)return;S.daily.claimed=true;S.dailyDone++;S.coins+=50;save();sfx.win();confetti(80);toast('🎁 +50 koin!');checkBadges(null).forEach(b=>toast(`${b.i} Lencana baru: ${b.n}`));go('home')},
+ buyP:d=>{const p=POWERS.find(x=>x.id===d.id);if(S.coins<p.p){toast('Koinmu belum cukup. Ayo jawab soal lagi!');return}S.coins-=p.p;S.power[p.id]++;save();sfx.coin();toast(`${p.i} ${p.n} +1`);go('shop')},
+ buyS:d=>{const p=+d.p;if(S.coins<p){toast(`Butuh ${p} koin. Kamu punya ${S.coins}.`);return}S.coins-=p;S.stickers.push(d.e);save();sfx.win();confetti(60);toast(`${d.e} masuk albummu!`);checkBadges(null).forEach(b=>toast(`${b.i} Lencana baru: ${b.n}`));go('shop')},
+ tSound:()=>{S.sound=!S.sound;save();sfx.tap();go('home')},
+ tVoice:()=>{S.voice=!S.voice;save();toast(S.voice?'🗣️ Soal akan dibacakan':'🤐 Soal tidak dibacakan');go('home')},
+ av:(d,b)=>{pendingAv=d.v;document.querySelectorAll('.avbtn').forEach(x=>x.classList.toggle('sel',x===b));sfx.tap()},
+ begin:()=>{const el=document.getElementById('nm'),v=el.value.trim();if(!v){el.classList.add('err');el.focus();toast('Tulis namamu dulu, ya!');return}S.name=v;S.avatar=pendingAv||S.avatar;save();flush();sfx.win();go('home')},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset,b)}});
+document.addEventListener('keydown',e=>{if(screen==='onboard'&&e.key==='Enter'&&e.target.id==='nm'){A.begin();return}if(screen==='login'&&e.key==='Enter'&&(e.target.id==='lu'||e.target.id==='lp')){e.preventDefault();doLogin();return}if(screen!=='quiz'||!G||document.querySelector('.modal'))return;if(!G.locked&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(i<G.qs[G.i].opts.length&&!G.cut.includes(i))answer(i)}else if(G.locked&&e.key==='Enter'&&document.querySelector('.sheet')){e.preventDefault();next()}});
+try{speechSynthesis.getVoices()}catch(e){}
+autoLogin();
+</script>
+
+</body></html>
