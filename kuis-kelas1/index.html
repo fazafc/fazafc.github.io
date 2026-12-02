@@ -8,17 +8,17 @@
 /* Layout: one narrow column on squared exercise-book paper; each subject owns a colour, chunky press-able buttons. */
 :root{
   --bg:#EDF4FA; --grid:rgba(46,107,224,.09); --card:#FFFFFF; --card2:#F2F6FB; --ink:#1C2A39; --muted:#58697B; --line:#D3E0EC;
-  --c-bi:#E85A2C; --c-pp:#CF2C48; --c-sc:#178F4D; --c-ma:#2E6BE0; --gold:#F2B000; --good:#148F4A; --bad:#D33640;
+  --c-bi:#E85A2C; --c-pp:#CF2C48; --c-sc:#178F4D; --c-ma:#2E6BE0; --c-pai:#0B8576; --gold:#F2B000; --good:#148F4A; --bad:#D33640;
   --good-bg:#DDF5E7; --bad-bg:#FCE3E5; --sh:#FFC94D; --on:#FFFFFF; --veil:rgba(28,42,57,.45);
   --f-d:'Baloo 2','Trebuchet MS',system-ui,sans-serif; --f-b:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F1C2A; --grid:rgba(120,170,230,.07); --card:#182A3C; --card2:#203549; --ink:#EAF1F8; --muted:#9DB0C3; --line:#2B435A;
-  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
+  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --c-pai:#1FA591; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
   --good-bg:#16382A; --bad-bg:#43202A; --sh:#E7A92A; --on:#FFFFFF; --veil:rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F1C2A; --grid:rgba(120,170,230,.07); --card:#182A3C; --card2:#203549; --ink:#EAF1F8; --muted:#9DB0C3; --line:#2B435A;
-  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
+  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --c-pai:#1FA591; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
   --good-bg:#16382A; --bad-bg:#43202A; --sh:#E7A92A; --on:#FFFFFF; --veil:rgba(0,0,0,.6); color-scheme:dark}
 *{box-sizing:border-box}
 body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.45;min-height:100%}
@@ -59,6 +59,7 @@ button{font:inherit;color:inherit}
 .subj .nm{font-family:var(--f-d);font-weight:800;font-size:1.3rem;line-height:1.1}
 .subj .meta{font-size:.85rem;opacity:.92;margin-top:auto}
 .subj .bossmark{position:absolute;right:10px;top:8px;font-size:1.3rem}
+.subjects .subj:last-child:nth-child(odd){grid-column:1/-1;min-height:120px}
 .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tool{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--f-d);font-weight:700;font-size:.95rem;line-height:1.1;text-align:center;box-shadow:0 4px 0 var(--line);position:relative}
 .tool:active{transform:translateY(2px);box-shadow:none}
@@ -770,6 +771,221 @@ const SUBJECTS=[
  {id:"c4",name:"Chapter 4 · Plants",sub:"Parts of a plant · Trees · Healthy plants",qs:SC4}]},
 {id:"ma",name:"Math",icon:"🔢",col:"--c-ma",lang:"en-US",src:"Pearson Year 1 Workbook 1 & 2",boss:["🤖","Number Robot"],chapters:MATH.map(c=>({...c,qs:c.qs||[]}))},
 ];
+/* ================= TAMBAHAN KELAS 1: PAKET SOAL PKN & PAI ================= */
+/* Paket A–F (untuk PDF) + konversi ke bank kuis. Materi mengacu pada referensi buku dari pengguna. */
+const PAKET=[
+{id:"pkn1",mapel:"Pendidikan Pancasila",judul:"Paket 1",bab:"Bab 1 · Serunya Mengenal Identitas Diri",sid:"pp",ch:"b1x",
+ A:[{q:"Nama, hobi, dan cita-cita adalah bagian dari ....",o:["identitas diri","aturan rumah","alat tulis"]},
+  {q:"Laki-laki dan perempuan disebut ....",o:["jenis kelamin","hobi","cita-cita"]},
+  {q:"Sinta suka menggambar. Menggambar adalah .... Sinta.",o:["hobi","nama","rumah"]},
+  {q:"Raka ingin menjadi dokter. Dokter adalah .... Raka.",o:["cita-cita","hobi","nama panggilan"]},
+  {q:"KIA adalah kartu identitas untuk ....",o:["anak","mobil","kucing"]},
+  {q:"Saat kalah bermain, sikap yang baik adalah ....",o:["menerima dengan lapang dada","marah-marah","merusak mainan"]},
+  {q:"Dodi ingin jadi pilot. Rina ingin jadi guru. Mereka harus ....",o:["saling menghormati","saling mengejek","tidak berteman"]}],
+ B:[["Hobi","Kegemaran"],["Cita-cita","Keinginan di masa depan"],["KIA","Kartu Identitas Anak"],["Sportif","Tidak curang saat bermain"]],
+ C:[{s:"Saat berkenalan, kita menyebutkan ........ kita.",a:"nama",w:["warna meja","harga mainan"]},
+  {s:"Seragam sekolah anak laki-laki memakai ........ .",a:"celana",w:["rok","gaun"]},
+  {s:"Walaupun hobi kita berbeda, kita tetap ........ .",a:"berteman",w:["bertengkar","marah"]}],
+ D:{judul:"Lomba Lari",teks:"Hari Sabtu ada lomba lari. Doni dan Tio ikut lomba. Tio menang. Doni kalah. Doni tidak marah. Doni memberi selamat kepada Tio.",
+  qs:[{q:"Siapa yang menang lomba lari?",a:"Tio",w:["Doni","Guru"]},
+   {q:"Apa yang dilakukan Doni setelah kalah?",a:"Memberi selamat kepada Tio",w:["Marah-marah","Pulang sambil menangis"]},
+   {q:"Sikap Doni disebut sikap ....",a:"sportif",w:["sombong","curang"]}]},
+ E:[{q:"Sebutkan 3 hal tentang identitas dirimu!",a:"Contoh: nama, jenis kelamin, hobi, cita-cita, bahasa di rumah (boleh 3 di antaranya)."}],
+ F:[{s:"A – M – N – A",a:"NAMA",w:["MANA","AMAN"]},{s:"B – I – O – H",a:"HOBI",w:["BOHI","OBIH"]}]},
+{id:"pkn2",mapel:"Pendidikan Pancasila",judul:"Paket 2",bab:"Bab 2 · Yuk, Patuhi Aturan di Lingkunganmu",sid:"pp",ch:"b2x",
+ A:[{q:"Aturan di rumah harus dipatuhi oleh ....",o:["semua anggota keluarga","ayah saja","tamu saja"]},
+  {q:"Setelah bangun tidur, kita merapikan ....",o:["tempat tidur","jalan raya","halaman sekolah"]},
+  {q:"Sebelum makan, kita harus ....",o:["mencuci tangan","bermain tanah","berlari-lari"]},
+  {q:"Kak Ani menolong aku. Aku berkata ....",o:["terima kasih","permisi","selamat tidur"]},
+  {q:"Aku tidak sengaja menginjak kaki teman. Aku berkata ....",o:["maaf","hore","selamat pagi"]},
+  {q:"Siang hari sudah terang. Lampu sebaiknya ....",o:["dimatikan","dinyalakan semua","dipukul"]},
+  {q:"Kucing peliharaan lapar. Kita harus ....",o:["memberinya makan","mengusirnya","membiarkannya"]}],
+ B:[["Menggosok gigi","Sebelum tidur"],["Melewati orang tua","Mengucapkan permisi"],["Tanaman","Disiram secukupnya"],["Selesai bermain","Merapikan mainan"]],
+ C:[{s:"Agar tubuh bersih, kita mandi secara ........ .",a:"teratur",w:["sebulan sekali","sembarangan"]},
+  {s:"Saat makan, kita mengambil makanan ........ .",a:"secukupnya",w:["sebanyak-banyaknya","untuk dibuang"]},
+  {s:"Saat orang lain berbicara, kita ........ .",a:"mendengarkan",w:["berteriak","memotong pembicaraan"]}],
+ D:{judul:"Pagi di Rumah Bima",teks:"Bima bangun pagi. Ia merapikan tempat tidur. Lalu Bima mandi dan menggosok gigi. Sebelum sarapan, Bima mencuci tangan. Ibu tersenyum melihat Bima.",
+  qs:[{q:"Apa yang dilakukan Bima setelah bangun tidur?",a:"Merapikan tempat tidur",w:["Menonton TV","Tidur lagi"]},
+   {q:"Apa yang Bima lakukan sebelum sarapan?",a:"Mencuci tangan",w:["Bermain bola","Menyapu halaman"]},
+   {q:"Bima adalah anak yang ....",a:"patuh aturan",w:["malas","suka melanggar aturan"]}]},
+ E:[{q:"Sebutkan 3 contoh aturan yang harus kamu patuhi di rumah!",a:"Contoh: mandi teratur, menggosok gigi sebelum tidur, mencuci tangan sebelum makan, merapikan tempat tidur, merapikan mainan, meminta izin saat meminjam barang."}],
+ F:[{s:"R – A – T – U – N – A",a:"ATURAN",w:["RATUAN","UNTARA"]},{s:"F – A – M – A",a:"MAAF",w:["FAMA","AMAF"]}]},
+{id:"pai1",mapel:"Pendidikan Agama Islam",judul:"Paket 1",bab:"Bab 1 · Rukun Iman & Tauhid",sid:"pai",ch:"pa1",
+ A:[{q:"Rukun iman ada ....",o:["6","5","4"]},
+  {q:"Tuhan umat Islam adalah ....",o:["Allah","malaikat","nabi"]},
+  {q:"Malaikat yang menyampaikan wahyu adalah Malaikat ....",o:["Jibril","Ridwan","Raqib"]},
+  {q:"Kitab Taurat diturunkan kepada Nabi ....",o:["Musa a.s.","Daud a.s.","Isa a.s."]},
+  {q:"Nabi yang terakhir adalah Nabi ....",o:["Muhammad saw.","Adam a.s.","Isa a.s."]},
+  {q:"Kiamat adalah hari ....",o:["terakhir","pertama","libur"]},
+  {q:"Orang Islam disebut ....",o:["muslim","musyrik","malaikat"]}],
+ B:[["Iimaan","Percaya"],["Nuur","Cahaya"],["Kitaab","Buku"],["Rasuul","Utusan"]],
+ C:[{s:"Kitab suci yang kita percayai ada ........ .",a:"4 (empat)",w:["6 (enam)","25 (dua puluh lima)"]},
+  {s:"Nabi dan rasul yang wajib kita imani ada ........ .",a:"25 (dua puluh lima)",w:["10 (sepuluh)","4 (empat)"]},
+  {s:"Malaikat yang menjaga surga adalah Malaikat ........ .",a:"Ridwan",w:["Jibril","Atid"]}],
+ D:{judul:"Belajar bersama Ayah",teks:"Aisyah belajar bersama Ayah. Ayah bertanya, “Apa kitab suci kita?” Aisyah menjawab, “Al-Qur'an.” Ayah berkata, Al-Qur'an diturunkan kepada Nabi Muhammad saw. Aisyah senang membaca Al-Qur'an setiap hari.",
+  qs:[{q:"Aisyah belajar bersama siapa?",a:"Ayah",w:["Ibu","Guru"]},
+   {q:"Apa kitab suci umat Islam?",a:"Al-Qur'an",w:["Taurat","Zabur"]},
+   {q:"Al-Qur'an diturunkan kepada nabi siapa?",a:"Nabi Muhammad saw.",w:["Nabi Musa a.s.","Nabi Daud a.s."]}]},
+ E:[{q:"Sebutkan 3 rukun iman!",a:"Contoh: iman kepada Allah, malaikat, kitab-kitab Allah, rasul-rasul Allah, hari akhir, qada dan qadar (boleh 3 di antaranya)."}],
+ F:[{s:"N – A – M – I",a:"IMAN",w:["AMIN","MINA"]},{s:"B – I – L – R – I – J",a:"JIBRIL",w:["BIRLIJ","LIBRIJ"]}]},
+{id:"pai2",mapel:"Pendidikan Agama Islam",judul:"Paket 2",bab:"Bab 2 · Syahadatain & Bab 3 · Kisah Nabi Adam a.s.",sid:"pai",ch:"pa2",
+ A:[{q:"Syahadat ada .... macam.",o:["dua","tiga","enam"]},
+  {q:"Syahadatain artinya ....",o:["dua persaksian","dua kitab","dua malaikat"]},
+  {q:"Syahadat tauhid adalah kesaksian kepada ....",o:["Allah","malaikat","kitab"]},
+  {q:"Syahadat rasul mengakui Nabi Muhammad sebagai .... Allah.",o:["utusan","malaikat","kitab"]},
+  {q:"Nabi Adam a.s. diciptakan dari ....",o:["tanah","api","air"],ch:"pa3"},
+  {q:"Iblis tidak mau bersujud kepada Adam karena ....",o:["sombong","takut","sakit"],ch:"pa3"},
+  {q:"Istri Nabi Adam a.s. bernama ....",o:["Siti Hawa","Siti Aisyah","Siti Khadijah"],ch:"pa3"}],
+ B:[["Syahaadah","Persaksian"],["Tauhiid","Mengesakan Allah"],["Wahid","Satu"],["Rasuul","Utusan"]],
+ C:[{s:"Iblis diciptakan dari ........ .",a:"api",w:["tanah","air"],ch:"pa3"},
+  {s:"Adam dan Hawa dipertemukan di ........ .",a:"Jabal Rahmah",w:["Madinah","Thaif"],ch:"pa3"},
+  {s:"Syahadatain kita baca ketika ........ .",a:"shalat",w:["mandi","bermain"]}],
+ D:{judul:"Kisah Nabi Adam a.s.",ch:"pa3",teks:"Allah menciptakan Nabi Adam dari tanah. Allah menyuruh semua makhluk bersujud kepada Adam. Semua patuh, kecuali Iblis. Iblis merasa lebih baik dari Adam. Iblis sombong, lalu diusir dari surga.",
+  qs:[{q:"Nabi Adam diciptakan dari apa?",a:"Tanah",w:["Api","Kayu"]},
+   {q:"Siapa yang tidak mau bersujud kepada Adam?",a:"Iblis",w:["Malaikat","Siti Hawa"]},
+   {q:"Sifat Iblis yang harus kita jauhi adalah ....",a:"sombong",w:["rajin","jujur"]}]},
+ E:[{q:"Sebutkan 2 sifat tercela dari kisah Nabi Adam a.s. yang harus kita jauhi!",a:"Sombong dan dendam (iri)."}],
+ F:[{s:"D – A – M – A",a:"ADAM",w:["DAMA","MADA"],ch:"pa3"},{s:"T – A – H – S – Y – A – D – A",a:"SYAHADAT",w:["SYADAHAT","HASYADAT"]}]},
+{id:"pai3",mapel:"Pendidikan Agama Islam",judul:"Paket 3",bab:"Bab 4 · Nabi Muhammad saw. yang Pemaaf & Bab 5 · Asmaul Husna",sid:"pai",ch:"pa4",
+ A:[{q:"Pemaaf artinya ....",o:["mau memaafkan kesalahan orang lain","suka marah","suka membalas"]},
+  {q:"Saat wanita Yahudi tua sakit, Rasulullah ....",o:["menjenguknya","membalasnya","membiarkannya"]},
+  {q:"Penduduk Thaif melempari Nabi dengan ....",o:["batu","bunga","kue"]},
+  {q:"Nabi mendoakan penduduk Thaif agar mendapat ....",o:["hidayah","hukuman","musibah"]},
+  {q:"Asmaul Husna artinya ....",o:["nama-nama Allah yang baik","nama-nama nabi","nama-nama malaikat"],ch:"pa5"},
+  {q:"Asmaul Husna ada ....",o:["99","25","10"],ch:"pa5"},
+  {q:"Al-Malik artinya Allah Maha ....",o:["Penguasa","Pengasih","Penyayang"],ch:"pa5"}],
+ B:[["Ar-Rahmaan","Maha Pengasih"],["Ar-Rahiim","Maha Penyayang"],["Al-Malik","Maha Penguasa"],["Pemaaf","Memaafkan kesalahan orang lain"]],
+ C:[{s:"Menyayangi teman adalah mencontoh sifat Allah ........ .",a:"Ar-Rahiim",w:["Al-Malik","Al-Quddus"],ch:"pa5"},
+  {s:"Nabi meminta agar ikatan ........ di tiang masjid dilepaskan.",a:"Tsumamah",w:["Fadhalah","Jibril"]},
+  {s:"Rasulullah marah jika aturan ........ dilanggar.",a:"Allah",w:["permainan","teman"]}],
+ D:{judul:"Raka yang Pemaaf",teks:"Tio tidak sengaja merusak pensil Raka. Tio berkata, “Maaf, Raka.” Raka tersenyum dan memaafkan Tio. Raka tidak marah dan tidak dendam. Mereka bermain bersama lagi.",
+  qs:[{q:"Apa yang dirusak Tio?",a:"Pensil Raka",w:["Tas Raka","Buku Tio"]},
+   {q:"Apa yang dilakukan Raka?",a:"Memaafkan Tio",w:["Marah-marah","Membalas Tio"]},
+   {q:"Raka meniru sifat Rasulullah, yaitu ....",a:"pemaaf",w:["sombong","pendendam"]}]},
+ E:[{q:"Sebutkan 3 contoh makhluk ciptaan Allah!",a:"Contoh: manusia, hewan, tumbuhan, malaikat, jin (boleh 3 di antaranya).",ch:"pa5"}],
+ F:[{s:"F – A – M – A – E – P",a:"PEMAAF",w:["PEFAMA","MAAFEP"]},{s:"A – H – S – U – N",a:"HUSNA",w:["SUHAN","NUSHA"],ch:"pa5"}]},
+];
+
+/* Soal referensi buku (untuk bank kuis) — jawaban benar di urutan pertama, diacak saat tampil. */
+const REF={
+b1x:[["Identitas diri adalah ....",["jati diri seseorang","makanan kesukaan","permainan bersama"],"Identitas diri = jati diri seseorang.","🪪"],
+ ["Saat berkenalan, kita sebaiknya menyebutkan ....",["nama","harga mainan","warna meja"],"Halo, namaku …","🤝"],
+ ["Beni berkata, “Namaku Beni.” Nama merupakan bagian dari ....",["identitas diri","aturan bermain","cita-cita"],"Nama adalah bagian dari identitas diri.","🧒"],
+ ["Ada dua jenis kelamin, yaitu ....",["laki-laki dan perempuan","besar dan kecil","tinggi dan pendek"],"Jenis kelamin: laki-laki dan perempuan.","👦👧"],
+ ["Hobi adalah ....",["kegemaran","nama lengkap","tempat tinggal"],"Hobi = kegemaran.","🎨"],
+ ["Pian suka bermain bola basket. Hobi Pian adalah ....",["bermain bola basket","menari","bermain piano"],"Yang disukai Pian: bola basket.","🏀"],
+ ["Cita-cita adalah ....",["keinginan yang ingin dicapai","makanan yang disukai","permainan saat istirahat"],"Cita-cita = keinginan di masa depan.","🌟"],
+ ["Kartu Identitas Anak disingkat ....",["KIA","KTP","SIM"],"KIA = Kartu Identitas Anak.","🪪"],
+ ["Bahasa yang digunakan di rumah dapat menjadi bagian dari ....",["identitas diri","alat olahraga","aturan kelas"],"Bahasa di rumah termasuk identitas diri.","🗣️"],
+ ["Jika teman memiliki hobi yang berbeda, kita harus ....",["menghormatinya","mengejeknya","menjauhinya"],"Kita saling menghormati.","🤝"],
+ ["Seragam sekolah anak laki-laki memakai ....",["celana","rok","gaun"],"Laki-laki memakai celana, perempuan memakai rok.","👖"],
+ ["Sikap sportif saat bermain ditunjukkan dengan ....",["menerima hasil permainan dengan lapang dada","marah saat kalah","melanggar aturan permainan"],"Sportif: tidak curang, menerima hasil.","🏅"],
+ ["Bacalah cerita. Apa hobi Dila?",["menari","bermain piano","menggambar"],"Dila suka menari.",story("Namaku Dila. Aku anak perempuan. Aku suka menari. Teman baruku bernama Beni. Beni anak laki-laki dan suka bermain piano. Dila ingin menjadi penari. Beni ingin menjadi pianis. Walaupun berbeda, kami tetap berteman dan saling menghormati.")],
+ ["Bacalah cerita. Apa hobi Beni?",["bermain piano","menari","bermain bola"],"Beni suka bermain piano.",story("Namaku Dila. Aku anak perempuan. Aku suka menari. Teman baruku bernama Beni. Beni anak laki-laki dan suka bermain piano. Dila ingin menjadi penari. Beni ingin menjadi pianis. Walaupun berbeda, kami tetap berteman dan saling menghormati.")],
+ ["Bacalah cerita. Bagaimana sikap Dila dan Beni terhadap perbedaan?",["tetap berteman dan saling menghormati","saling mengejek","tidak mau berteman"],"Perbedaan tidak membuat mereka bertengkar.",story("Namaku Dila. Aku anak perempuan. Aku suka menari. Teman baruku bernama Beni. Beni anak laki-laki dan suka bermain piano. Dila ingin menjadi penari. Beni ingin menjadi pianis. Walaupun berbeda, kami tetap berteman dan saling menghormati.")]],
+b2x:[["Aturan adalah tindakan yang harus ....",["dilakukan","dilupakan","dihindari"],"Aturan harus dilakukan dan dipatuhi.","📋"],
+ ["Aturan di rumah dibuat untuk menciptakan ....",["ketertiban","keributan","kekacauan"],"Aturan membuat rumah tertib.","🏠"],
+ ["Contoh aturan menjaga kebersihan rumah adalah ....",["menyapu lantai","membuang sampah sembarangan","mencoret dinding"],"Menyapu membuat rumah bersih.","🧹"],
+ ["Agar tubuh bersih, kita sebaiknya mandi ....",["secara teratur","hanya sebulan sekali","saat bermain saja"],"Mandi secara teratur.","🛁"],
+ ["Kita menggosok gigi setelah makan dan ....",["sebelum tidur","setelah bermain bola saja","sebelum berangkat bermain"],"Gosok gigi setelah makan dan sebelum tidur.","🪥"],
+ ["Saat makan, sebaiknya kita mengambil makanan ....",["secukupnya","sebanyak-banyaknya","untuk dibuang"],"Ambil secukupnya agar tidak terbuang.","🍚"],
+ ["Setelah selesai bermain, mainan harus ....",["dirapikan","dibiarkan berserakan","disembunyikan"],"Rapikan mainan setelah bermain.","🧸"],
+ ["Jika ingin meminjam mainan kakak, kita harus ....",["meminta izin","langsung mengambil","menyembunyikannya"],"Minta izin dulu.","🙋"],
+ ["Agar tanaman tumbuh subur, kita perlu ....",["menyiraminya sesuai kebutuhan","menginjak tanaman","mencabut daunnya"],"Siram secukupnya.","🪴"],
+ ["Salah satu cara merawat hewan peliharaan adalah ....",["memberi makan dan minum","tidak memberinya makan","membiarkan kandangnya kotor"],"Hewan perlu makan dan minum.","🐈"],
+ ["Ketika orang lain berbicara, sikap yang baik adalah ....",["mendengarkan","memotong pembicaraan","berteriak"],"Dengarkan dengan baik.","👂"],
+ ["Saat melewati orang yang lebih tua, kita mengucapkan ....",["permisi","selamat tidur","sampai jumpa"],"Ucapkan permisi.","🙇"],
+ ["Air bersih sebaiknya digunakan untuk ....",["kebutuhan pokok","bermain air sepanjang hari","membasahi jalan tanpa tujuan"],"Gunakan air bersih untuk kebutuhan pokok.","🚰"],
+ ["Contoh menghemat energi di rumah adalah ....",["mematikan lampu saat siang hari","menyalakan semua lampu","membiarkan AC menyala"],"Siang hari terang, lampu dimatikan.","💡"],
+ ["Jika melakukan kesalahan, kita mengucapkan ....",["maaf","terima kasih","permisi"],"Ucapkan maaf saat salah.","🙏"],
+ ["Saat menerima bantuan, kita mengucapkan ....",["terima kasih","maaf","permisi"],"Ucapkan terima kasih.","😊"],
+ ["Bacalah cerita. Apa yang dilakukan Anya dan Kak Niko setelah bermain?",["merapikan mainan","tidur siang","menonton TV"],"Mereka merapikan mainan.",story("Setiap sore, Anya bermain dengan Kak Niko. Setelah selesai bermain, mereka merapikan mainan. Anya lalu membantu Ibu menyapu halaman dan Kak Niko menyirami tanaman.")],
+ ["Bacalah cerita. Siapa yang dibantu Anya menyapu halaman?",["Ibu","Kak Niko","Ayah"],"Anya membantu Ibu.",story("Setiap sore, Anya bermain dengan Kak Niko. Setelah selesai bermain, mereka merapikan mainan. Anya lalu membantu Ibu menyapu halaman dan Kak Niko menyirami tanaman.")]],
+pa1:[["Iman artinya ....",["percaya","perkara","pertama"],"Iimaan = percaya.","💚"],
+ ["Tauhid berasal dari kata wahid, artinya ....",["satu","dua","tiga"],"Wahid = satu. Tauhid = mengesakan Allah.","☝️"],
+ ["Kitab suci Zabur diturunkan kepada Nabi ....",["Daud a.s.","Musa a.s.","Isa a.s."],"Zabur → Nabi Daud a.s.","📖"],
+ ["Malaikat yang wajib kita kenal ada ....",["10","4","25"],"Ada 10 malaikat yang wajib kita kenal.","✨"],
+ ["Tugas Malaikat Raqib dan Atid adalah ....",["mencatat amal baik dan buruk","bertanya di dalam kubur","menjaga pintu surga"],"Raqib dan Atid mencatat amal.","📝"],
+ ["Malaikat yang bertugas menjaga surga adalah Malaikat ....",["Ridwan","Jibril","Malik"],"Ridwan menjaga surga.","🌸"],
+ ["Tugas Malaikat Jibril adalah ....",["menyampaikan wahyu","mencatat amal baik dan buruk","menjaga surga"],"Jibril menyampaikan wahyu.","✉️"],
+ ["Nabi Isa a.s. menerima kitab suci ....",["Injil","Zabur","Al-Qur'an"],"Injil → Nabi Isa a.s.","📖"],
+ ["Kitab suci Al-Qur'an diturunkan kepada Nabi ....",["Muhammad saw.","Musa a.s.","Isa a.s."],"Al-Qur'an → Nabi Muhammad saw.","📗"],
+ ["Rasul artinya ....",["utusan","teman","sahabat"],"Rasuul = utusan.","🕊️"],
+ ["Nabi dan rasul yang pertama adalah Nabi ....",["Adam a.s.","Muhammad saw.","Daud a.s."],"Nabi pertama: Adam a.s.","1️⃣"],
+ ["Takdir artinya .... Allah.",["ketentuan","kemarahan","kegemaran"],"Takdir (qada dan qadar) = ketentuan Allah.","📜"],
+ ["Orang yang beriman disebut ....",["mu'min","musyrik","malaikat"],"Beriman = mu'min.","💚"],
+ ["Nuur artinya ....",["cahaya","buku","utusan"],"Nuur = cahaya.","💡"],
+ ["Kitaab artinya ....",["buku","cahaya","percaya"],"Kitaab = buku.","📚"],
+ ["Al Kiyaamah artinya ....",["hari akhir","hari libur","hari pertama"],"Al Kiyaamah = hari akhir.","🌅"],
+ ["Kitab suci yang diturunkan kepada Nabi Musa a.s. adalah ....",["Taurat","Injil","Zabur"],"Taurat → Nabi Musa a.s.","📖"]],
+pa2:[["Syahadatain artinya ....",["dua persaksian","dua kitab","dua nabi"],"Syahadatain = dua persaksian: syahadat tauhid dan syahadat rasul.","🤲"],
+ ["Syahadat ada dua, yaitu syahadat tauhid dan syahadat ....",["rasul","tain","malaikat"],"Syahadat tauhid dan syahadat rasul.","✌️"],
+ ["“Wa asyhadu anna Muhammadar rasuulullaah” adalah ucapan syahadat ....",["rasul","tauhid","tain"],"Itu syahadat rasul.","🕌"],
+ ["“Asyhadu an laa ilaaha illallaah” adalah ucapan syahadat ....",["tauhid","rasul","tain"],"Itu syahadat tauhid.","🕌"],
+ ["Syahadat tauhid adalah kesaksian kepada ....",["Allah","rasul","malaikat"],"Aku bersaksi tidak ada Tuhan selain Allah.","☝️"],
+ ["Syahadat rasul adalah mengakui Nabi .... sebagai utusan Allah.",["Muhammad saw.","Musa a.s.","Isa a.s."],"Muhammad adalah utusan Allah.","🕊️"],
+ ["Syahaadah artinya ....",["persaksian","cahaya","buku"],"Syahaadah = persaksian, pengakuan.","🤲"],
+ ["Lengkapi: Asyhadu an laa ilaaha illa ....",["Allaah","rasuul","kitaab"],"Asyhadu an laa ilaaha illallaah.","🕌"],
+ ["Syahadatain dibaca saat shalat, azan, iqamah, dan saat seseorang ....",["masuk Islam","makan","tidur"],"Juga dibaca saat seseorang masuk Islam.","🌙"]],
+pa3:[["Allah menciptakan Nabi Adam a.s. dari ....",["tanah","api","cahaya"],"Adam diciptakan dari tanah.","🟫"],
+ ["Allah menciptakan Iblis dari ....",["api","tanah","air"],"Iblis diciptakan dari api.","🔥"],
+ ["Allah memerintahkan semua makhluk untuk .... memberi hormat kepada Adam.",["bersujud","berlari","bernyanyi"],"Semua makhluk diperintah bersujud.","🙇"],
+ ["Semua makhluk bersujud kepada Adam, kecuali ....",["Iblis","malaikat","Hawa"],"Hanya Iblis yang menolak.","🚫"],
+ ["Iblis tidak mau bersujud karena ....",["sombong, merasa lebih baik dari Adam","sedang tidur","tidak mendengar"],"Iblis sombong.","😤"],
+ ["Hukuman Allah untuk Iblis adalah ....",["dikeluarkan dari surga","diberi hadiah","dijadikan raja"],"Iblis diusir dari surga.","🚪"],
+ ["Karena kekhilafan Nabi Adam, Allah menurunkan Adam ke ....",["bumi","bulan","laut"],"Adam diturunkan ke bumi.","🌍"],
+ ["Adam dan Hawa dipertemukan di ....",["Jabal Rahmah","Madinah","Thaif"],"Mereka bertemu di Jabal Rahmah.","⛰️"],
+ ["Istri Nabi Adam a.s. bernama ....",["Siti Hawa","Siti Aminah","Siti Fatimah"],"Istri Nabi Adam: Siti Hawa.","👩"],
+ ["Sifat tercela dari kisah Nabi Adam yang harus dijauhi adalah ....",["sombong dan dendam","jujur dan rajin","sabar dan pemaaf"],"Jauhi sombong dan dendam.","🙅"]],
+pa4:[["Rasulullah adalah orang yang sangat .... terhadap orang yang bersalah.",["pemaaf","pemarah","pendendam"],"Rasulullah sangat pemaaf.","💚"],
+ ["Pemaaf artinya ....",["memaafkan kesalahan orang lain","membalas kesalahan orang lain","melupakan janji"],"Pemaaf = rela memaafkan tanpa dendam.","🤝"],
+ ["Wanita Yahudi tua selalu .... ketika Rasulullah lewat.",["meludahi","menyapa","memberi hadiah"],"Ia meludahi Rasulullah.","🚶"],
+ ["Ketika wanita Yahudi tua itu sakit, Rasulullah ....",["menjenguknya","menertawakannya","membalasnya"],"Rasulullah menjenguk dan merawatnya.","🤲"],
+ ["Penduduk Thaif menolak dakwah Nabi dan ....",["melempari Nabi dengan batu","memberi Nabi hadiah","mengajak Nabi bermain"],"Nabi dilempari batu hingga terluka.","🪨"],
+ ["Rasulullah mendoakan penduduk Thaif agar mendapat ....",["hidayah","hukuman","musibah"],"Nabi tetap sabar dan mendoakan kebaikan.","🤲"],
+ ["Saat melihat Tsumamah diikat di tiang masjid, Nabi ....",["memerintahkan agar ikatannya dilepas","memarahinya","meninggalkannya"],"Nabi memperlakukan Tsumamah dengan baik.","🕌"],
+ ["Orang yang paling dicintai Tsumamah ketika meninggalkan Madinah adalah ....",["Nabi Muhammad saw.","Fadhalah","penduduk Thaif"],"Akhlak mulia Nabi membuat Tsumamah mencintainya.","💚"],
+ ["Fadhalah berniat .... Nabi saat tawaf.",["mencelakai","menolong","menjenguk"],"Fadhalah berniat jahat.","⚠️"],
+ ["Yang memberi tahu Nabi tentang niat Fadhalah adalah ....",["Allah melalui Malaikat Jibril","Tsumamah","penduduk Thaif"],"Allah memberi tahu melalui Jibril.","✨"],
+ ["Setelah tahu Fadhalah berbohong, Rasulullah ....",["memaafkannya","memukulnya","mengusirnya"],"Rasulullah tetap memaafkan.","🤝"],
+ ["Rasulullah marah hanya jika ....",["aturan Allah dilanggar","beliau diejek","beliau lapar"],"Nabi marah jika larangan Allah dilanggar.","⚖️"]],
+pa5:[["Asmaul Husna artinya ....",["nama-nama Allah yang baik","nama-nama manusia yang baik","nama-nama malaikat yang baik"],"Asmaul Husna = nama-nama Allah yang baik dan indah.","✨"],
+ ["Ar-Rahmaan artinya Allah Maha ....",["Pengasih","Penyayang","Esa"],"Ar-Rahmaan = Maha Pengasih.","💚"],
+ ["Asmaul Husna dalam kalimat “Bismillaahirrahmaanirrahiim” adalah ....",["Ar-Rahiim","Al-Quddus","Al-Malik"],"Bismillah mengandung Ar-Rahmaan dan Ar-Rahiim.","🕌"],
+ ["Allah adalah raja yang sesungguhnya karena Allah Maha Penguasa, disebut ....",["Al-Malik","Ar-Rahmaan","Al-Quddus"],"Al-Malik = Maha Penguasa.","👑"],
+ ["Asmaul Husna ada ....",["99","88","77"],"Jumlahnya 99.","9️⃣"],
+ ["Ar-Rahiim artinya Allah Maha ....",["Penyayang","Pengasih","Penguasa"],"Ar-Rahiim = Maha Penyayang.","💗"],
+ ["Allah memberi rezeki kepada orang beriman dan orang kafir karena Allah bersifat ....",["Ar-Rahmaan","Al-Malik","Ar-Rahiim"],"Ar-Rahmaan: kasih Allah untuk semua.","🌧️"],
+ ["Kasih sayang Allah di akhirat khusus diberikan kepada hamba-Nya yang ....",["taat","malas","sombong"],"Ar-Rahiim: untuk hamba yang taat.","🤲"],
+ ["Cara mencontoh sifat Ar-Rahmaan adalah ....",["suka memberi dan bersedekah","suka marah","pelit"],"Suka memberi, zakat, sedekah.","🎁"],
+ ["Menyayangi teman adalah mencontoh sifat Allah ....",["Ar-Rahiim","Al-Malik","Al-Quddus"],"Menyayangi = Ar-Rahiim.","🤗"],
+ ["Manakah yang termasuk makhluk ciptaan Allah?",["manusia, hewan, dan tumbuhan","meja, kursi, dan lemari","mobil, sepeda, dan kapal"],"Makhluk Allah: manusia, hewan, tumbuhan, malaikat, jin.","🌍"],
+ ["Susun huruf: A – R – M – R – A – N – H – A menjadi Asmaul Husna ....",["Ar-Rahmaan","Ar-Rahiim","Al-Malik"],"a-r-r-a-h-m-a-a-n = Ar-Rahmaan.","🔤"]],
+};
+
+/* Ubah paket A–F menjadi soal kuis pilihan ganda (bagian E uraian tidak dimasukkan ke kuis). */
+function paketQuiz(){const out={};const add=(ch,it)=>{(out[ch]=out[ch]||[]).push(it)};
+ for(const p of PAKET){const C=x=>x.ch||p.ch;
+  p.A.forEach(a=>add(C(a),[a.q,a.o,`Jawaban: ${a.o[0]}.`,'']));
+  const rights=p.B.map(x=>x[1]);p.B.forEach(([l,r])=>add(p.ch,[`Jodohkan: “${l}” artinya ....`,[r,...shuffle(rights.filter(x=>x!==r)).slice(0,2)],`${l} = ${r}.`,'🔗']));
+  p.C.forEach(c=>add(C(c),[c.s.replace('........','…'),[c.a,...c.w],`Jawaban: ${c.a}.`,'✏️']));
+  p.D.qs.forEach(d=>add(p.D.ch||p.ch,[`Bacalah cerita. ${d.q}`,[d.a,...d.w],`Jawaban: ${d.a}.`,story(`${p.D.judul}\n${p.D.teks}`)]));
+  p.F.forEach(f=>add(C(f),[`Susun huruf berikut menjadi kata yang benar:\n${f.s}`,[f.a,...f.w],`${f.s} → ${f.a}`,'🔤']))}
+ return out}
+const PQ=paketQuiz();
+const qsFor=id=>[...(REF[id]||[]),...(PQ[id]||[])];
+(function extendK1(){
+ const pp=SUBJECTS.find(s=>s.id==='pp');
+ pp.chapters.splice(2,0,{id:"b1x",group:"Bab 1 · Serunya Mengenal Identitas Diri",name:"Latihan Buku Bab 1",sub:"Identitas diri, KIA, hobi, cita-cita, sikap sportif",qs:qsFor('b1x')});
+ pp.chapters.push({id:"b2x",group:"Bab 2 · Yuk, Patuhi Aturan di Lingkungan",name:"Latihan Buku Bab 2",sub:"Kebersihan, sopan santun, merawat lingkungan, hemat energi",qs:qsFor('b2x')});
+ SUBJECTS.push({id:"pai",name:"Pendidikan Agama Islam",icon:"🕌",col:"--c-pai",lang:"id-ID",src:"Buku PAI Kelas 1 · Bab 1–5",boss:["🌪️","Badai Lupa"],chapters:[
+  {id:"pa1",name:"Bab 1 · Rukun Iman",sub:"Iman, tauhid, malaikat, kitab suci, nabi dan rasul, hari akhir, takdir",qs:qsFor('pa1')},
+  {id:"pa2",name:"Bab 2 · Syahadatain",sub:"Syahadat tauhid dan syahadat rasul",qs:qsFor('pa2')},
+  {id:"pa3",name:"Bab 3 · Kisah Nabi Adam a.s.",sub:"Adam dari tanah, Iblis yang sombong, Jabal Rahmah",qs:qsFor('pa3')},
+  {id:"pa4",name:"Bab 4 · Nabi Muhammad saw. yang Pemaaf",sub:"Wanita Yahudi tua, Thaif, Tsumamah, Fadhalah",qs:qsFor('pa4')},
+  {id:"pa5",name:"Bab 5 · Asmaul Husna",sub:"Ar-Rahmaan, Ar-Rahiim, Al-Malik, makhluk Allah",qs:qsFor('pa5')}]});
+})();
+
 const SUB=Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
 const STATIC_COUNT=SUBJECTS.reduce((n,s)=>n+s.chapters.reduce((m,c)=>m+c.qs.length,0),0);
 
