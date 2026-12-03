@@ -8,17 +8,17 @@
 /* Layout: one narrow column on squared exercise-book paper; each subject owns a colour, chunky press-able buttons. */
 :root{
   --bg:#EDF4FA; --grid:rgba(46,107,224,.09); --card:#FFFFFF; --card2:#F2F6FB; --ink:#1C2A39; --muted:#58697B; --line:#D3E0EC;
-  --c-bi:#E85A2C; --c-pp:#CF2C48; --c-sc:#178F4D; --c-ma:#2E6BE0; --c-pai:#0B8576; --gold:#F2B000; --good:#148F4A; --bad:#D33640;
+  --c-bi:#E85A2C; --c-pp:#CF2C48; --c-sc:#178F4D; --c-ma:#2E6BE0; --c-pai:#0B8576; --c-en:#7446C0; --gold:#F2B000; --good:#148F4A; --bad:#D33640;
   --good-bg:#DDF5E7; --bad-bg:#FCE3E5; --sh:#FFC94D; --on:#FFFFFF; --veil:rgba(28,42,57,.45);
   --f-d:'Baloo 2','Trebuchet MS',system-ui,sans-serif; --f-b:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F1C2A; --grid:rgba(120,170,230,.07); --card:#182A3C; --card2:#203549; --ink:#EAF1F8; --muted:#9DB0C3; --line:#2B435A;
-  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --c-pai:#1FA591; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
+  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --c-pai:#1FA591; --c-en:#9C78E2; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
   --good-bg:#16382A; --bad-bg:#43202A; --sh:#E7A92A; --on:#FFFFFF; --veil:rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F1C2A; --grid:rgba(120,170,230,.07); --card:#182A3C; --card2:#203549; --ink:#EAF1F8; --muted:#9DB0C3; --line:#2B435A;
-  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --c-pai:#1FA591; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
+  --c-bi:#E96A3F; --c-pp:#DE4560; --c-sc:#249E5C; --c-ma:#4C80EE; --c-pai:#1FA591; --c-en:#9C78E2; --gold:#FFC531; --good:#3BCB7A; --bad:#FF6A72;
   --good-bg:#16382A; --bad-bg:#43202A; --sh:#E7A92A; --on:#FFFFFF; --veil:rgba(0,0,0,.6); color-scheme:dark}
 *{box-sizing:border-box}
 body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.45;min-height:100%}
@@ -985,6 +985,95 @@ const qsFor=id=>[...(REF[id]||[]),...(PQ[id]||[])];
   {id:"pa4",name:"Bab 4 · Nabi Muhammad saw. yang Pemaaf",sub:"Wanita Yahudi tua, Thaif, Tsumamah, Fadhalah",qs:qsFor('pa4')},
   {id:"pa5",name:"Bab 5 · Asmaul Husna",sub:"Ar-Rahmaan, Ar-Rahiim, Al-Malik, makhluk Allah",qs:qsFor('pa5')}]});
 })();
+
+/* ================= TAMBAHAN KELAS 1: ENGLISH ================= */
+/* Pronouns (I, you, he, she, it, we, they) · do / does · don't / doesn't · verb + s · everyday English */
+const SUBJ=[ // t: text, p: pronoun, g: 'one' (he/she/it) or 'many' (I/you/we/they), e: emoji
+ {t:"Ali",p:"He",g:"one",e:"👦"},{t:"Budi",p:"He",g:"one",e:"👦"},{t:"Omar",p:"He",g:"one",e:"👦"},{t:"my father",p:"He",g:"one",e:"👨"},{t:"my brother",p:"He",g:"one",e:"🧒"},
+ {t:"Sara",p:"She",g:"one",e:"👧"},{t:"Mia",p:"She",g:"one",e:"👧"},{t:"Nina",p:"She",g:"one",e:"👧"},{t:"my mother",p:"She",g:"one",e:"👩"},{t:"my sister",p:"She",g:"one",e:"👧"},
+ {t:"the cat",p:"It",g:"one",e:"🐱",animal:true},{t:"the dog",p:"It",g:"one",e:"🐶",animal:true},{t:"the bird",p:"It",g:"one",e:"🐦",animal:true},{t:"the ball",p:"It",g:"one",e:"⚽",thing:true},{t:"my bag",p:"It",g:"one",e:"🎒",thing:true},
+ {t:"Ali and Sara",p:"They",g:"many",e:"👦👧"},{t:"my friends",p:"They",g:"many",e:"🧒👧🧒"},{t:"the cats",p:"They",g:"many",e:"🐱🐱",animal:true},{t:"Budi and Omar",p:"They",g:"many",e:"👦👦"},
+ {t:"Mia and I",p:"We",g:"many",e:"👧🙋"},{t:"my friend and I",p:"We",g:"many",e:"🧒🙋"},
+];
+const PRON=["I","You","He","She","It","We","They"];
+const PRON_E={I:"🙋",You:"👉🧒",He:"👦",She:"👧",It:"🐱",We:"🙋🧒👧",They:"👦👧🧒"};
+const VERBS=[ // base, s-form, rest, emoji, ok for animals
+ ["like","likes","apples","🍎"],["eat","eats","rice","🍚"],["play","plays","football","⚽"],["read","reads","books","📚"],
+ ["drink","drinks","milk","🥛",1],["ride","rides","a bike","🚲"],["go","goes","to school","🏫"],["watch","watches","TV","📺"],
+ ["brush","brushes","their teeth","🪥"],["wash","washes","their hands","🧼"],["swim","swims","","🏊",1],["sing","sings","","🎤"],
+ ["run","runs","fast","🏃",1],["sleep","sleeps","at night","😴",1],["draw","draws","pictures","🖍️"],["jump","jumps","high","🤸",1]];
+const own=(s,rest)=>rest.replace('their',s.p==='I'?'my':s.p==='You'?'your':s.p==='He'?'his':s.p==='She'?'her':s.p==='It'?'its':s.p==='We'?'our':'their');
+const subjPool=()=>[...SUBJ,{t:"I",p:"I",g:"many",e:"🙋"},{t:"you",p:"You",g:"many",e:"👉🧒"},{t:"he",p:"He",g:"one",e:"👦"},{t:"she",p:"She",g:"one",e:"👧"},{t:"it",p:"It",g:"one",e:"🐱",animal:true},{t:"we",p:"We",g:"many",e:"🙋🧒"},{t:"they",p:"They",g:"many",e:"👦👧"}];
+function pickSV(){let s,v;do{s=pick(subjPool());v=pick(VERBS)}while(s.thing||(s.animal&&!v[4]));return [s,v]}
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const sTxt=s=>s.t==='I'?'I':s.t;
+
+const EN1={id:"en1",name:"Pronouns: I, You, He, She, It, We, They",sub:"Who is it? Choose the right word",qs:[
+ ["We use “he” for ....",["a boy or a man","a girl or a woman","a thing"],"He = boy / man.","👦"],
+ ["We use “she” for ....",["a girl or a woman","a boy or a man","many people"],"She = girl / woman.","👧"],
+ ["We use “it” for ....",["an animal or a thing","a girl","a boy"],"It = one animal or one thing.","🐱⚽"],
+ ["We use “they” for ....",["many people or things","only me","one girl"],"They = more than one.","👦👧🧒"],
+ ["Me and my friends = ....",["we","they","she"],"We = me + other people.","🙋🧒"],
+ ["When I talk about myself, I say ....",["I","you","it"],"I = me (myself).","🙋"],
+ ["When I talk to my friend, I say ....",["you","he","it"],"You = the person I talk to.","👉🧒"],
+ ["Which word is for many?",["they","he","she"],"They = many.","👥"],
+],gen(){const t=R(0,2);
+ if(t===0){const s=pick(SUBJ);return {q:`${cap(s.t)} → ? \nChoose the right word.`,o:others(s.p,PRON.filter(x=>x!=='I'&&x!=='You'),2),v:s.e,e:`${cap(s.t)} = ${s.p}.`}}
+ if(t===1){const s=pick(SUBJ),v=pick(VERBS.filter(x=>!s.animal||x[4])),be=s.g==='one'?'is':'are';if(s.thing)return EN1.gen();return {q:`${cap(s.t)} ${be} happy.\n___ ${be} happy.`,o:others(s.p,PRON.filter(x=>x!=='I'&&x!=='You'),2),v:s.e+' 😊',e:`${cap(s.t)} → ${s.p}.`}}
+ const p=pick(PRON);return {q:"Look at the picture. Which word is it?",o:others(p,PRON,2),v:PRON_E[p],e:`${PRON_E[p]} = ${p}.`}}};
+
+const EN2={id:"en2",name:"Do or Does?",sub:"Do with I, you, we, they · Does with he, she, it",qs:[
+ ["We use “does” with ....",["he, she, it","I, you, we","we, they"],"Does: he, she, it (one person / thing).","👦👧🐱"],
+ ["We use “do” with ....",["I, you, we, they","he, she, it","only he"],"Do: I, you, we, they.","🙋👥"],
+ ["___ you like ice cream?",["Do","Does"],"You → do.","🍦"],
+ ["___ she like ice cream?",["Does","Do"],"She → does.","🍦"],
+ ["Does he like cats? Yes, he ___.",["does","do"],"Yes, he does.","🐱"],
+ ["Do they play football? Yes, they ___.",["do","does"],"Yes, they do.","⚽"],
+],gen(){const t=R(0,1),[s,v]=pickSV(),D=s.g==='one'?'Does':'Do',subj=s.t==='I'?'I':s.t;
+ if(t===0)return {q:`___ ${subj} ${v[0]}${v[2]?' '+own(s,v[2]):''}?`,o:[D,D==='Do'?'Does':'Do'],fixed:['Do','Does'],v:s.e+' '+v[3],e:`${cap(subj)} → ${D.toLowerCase()} (${s.g==='one'?'he / she / it':'I / you / we / they'}).`};
+ if(s.p==='You')return EN2.gen();const pr=s.p==='I'?'I':s.p.toLowerCase();const ask=s.p==='I'?'you':pr,askD=s.p==='I'?'Do':D;const ans=s.p==='I'?'do':D.toLowerCase();
+ return {q:`${askD} ${ask} ${v[0]}${v[2]?' '+own(s.p==='I'?{p:'You'}:s,v[2]):''}?\nYes, ${s.p==='I'?'I':pr} ___.`,o:[ans,ans==='do'?'does':'do'],fixed:['do','does'],v:(s.p==='I'?'👉🧒':s.e)+' '+v[3],e:`Yes, ${s.p==='I'?'I':pr} ${ans}.`}}};
+
+const EN3={id:"en3",name:"Don't or Doesn't?",sub:"do not = don't · does not = doesn't",qs:[
+ ["do not = ....",["don't","doesn't","didn't"],"do + not = don't.","🚫"],
+ ["does not = ....",["doesn't","don't","isn't"],"does + not = doesn't.","🚫"],
+ ["She ___ like spiders.",["doesn't","don't"],"She → doesn't.","🕷️"],
+ ["I ___ like spiders.",["don't","doesn't"],"I → don't.","🕷️"],
+ ["Does he like snakes? No, he ___.",["doesn't","don't"],"No, he doesn't.","🐍"],
+ ["Do you like broccoli? No, I ___.",["don't","doesn't"],"No, I don't.","🥦"],
+],gen(){const t=R(0,1),[s,v]=pickSV(),N=s.g==='one'?"doesn't":"don't",subj=s.t==='I'?'I':s.t;
+ if(t===0)return {q:`${cap(subj)} ___ ${v[0]}${v[2]?' '+own(s,v[2]):''}.`,o:[N,N==="don't"?"doesn't":"don't"],fixed:["don't","doesn't"],v:s.e+' '+v[3]+' ❌',e:`${cap(subj)} → ${N} (${N==="don't"?'do not':'does not'}).`};
+ if(s.p==='You')return EN3.gen();const pr=s.p==='I'?'you':s.p.toLowerCase(),D=s.g==='one'?'Does':'Do',ansP=s.p==='I'?'I':s.p.toLowerCase();
+ return {q:`${D} ${pr==='you'?'you':subj} ${v[0]}${v[2]?' '+own(s.p==='I'?{p:'You'}:s,v[2]):''}?\nNo, ${ansP} ___.`,o:[N,N==="don't"?"doesn't":"don't"],fixed:["don't","doesn't"],v:s.e+' '+v[3]+' ❌',e:`No, ${ansP} ${N}.`}}};
+
+const EN4={id:"en4",name:"He Plays, They Play",sub:"Add -s / -es for he, she, it",qs:[
+ ["He ___ to school every day.",["goes","go"],"He → goes.","🏫"],
+ ["They ___ football.",["play","plays"],"They → play.","⚽"],
+ ["My mother ___ TV.",["watches","watch"],"She → watches.","📺"],
+ ["I ___ my teeth.",["brush","brushes"],"I → brush.","🪥"],
+],gen(){const[s,v]=pickSV(),subj=s.t==='I'?'I':s.t,c=s.g==='one'?v[1]:v[0],w=s.g==='one'?v[0]:v[1];
+ return {q:`${cap(subj)} ___${v[2]?' '+own(s,v[2]):''}.`,o:[c,w],fixed:[v[0],v[1]],v:s.e+' '+v[3],e:s.g==='one'?`${cap(subj)} = ${s.p.toLowerCase()} → add -s: ${v[1]}.`:`${cap(subj)} → no -s: ${v[0]}.`}}};
+
+const COLORS=[["red","🍎"],["yellow","🍌"],["green","🥦"],["blue","💙"],["orange","🍊"],["purple","🍇"],["black","🐈‍⬛"],["white","🥚"],["brown","🐻"],["pink","🌸"]];
+const FAMILY=[["father","👨"],["mother","👩"],["brother","👦"],["sister","👧"],["grandmother","👵"],["grandfather","👴"],["baby","👶"]];
+const CLASS=[["book","📕"],["pencil","✏️"],["bag","🎒"],["ruler","📏"],["scissors","✂️"],["eraser","🧽"],["chair","🪑"]];
+const EN_ANIM=[["cat","🐱"],["dog","🐶"],["fish","🐟"],["bird","🐦"],["rabbit","🐰"],["duck","🦆"],["cow","🐄"],["elephant","🐘"]];
+const NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
+const EN5={id:"en5",name:"Everyday English",sub:"Greetings, colours, family, classroom, animals, numbers",qs:[
+ ["In the morning, we say ....",["Good morning!","Good night!","Goodbye!"],"Morning → Good morning!","🌅"],
+ ["Before we go to sleep, we say ....",["Good night!","Good morning!","Hello!"],"Sleep → Good night!","🌙"],
+ ["“How are you?” — “I'm fine, ___.”",["thank you","goodbye","sorry"],"I'm fine, thank you.","😊"],
+ ["When we leave, we say ....",["Goodbye!","Good morning!","Thank you!"],"Leave → Goodbye!","👋"],
+ ["“What is your name?” — “My name is ___.”",["Sara","seven","red"],"My name is Sara.","🧒"],
+ ["When someone helps you, you say ....",["Thank you!","Good night!","Sorry!"],"Thank you!","🤝"],
+],gen(){const t=R(0,4);
+ if(t===0){const c=pick(COLORS);return {q:"What colour is it?",o:others(c[0],COLORS.map(x=>x[0]),2),v:c[1],e:`It is ${c[0]}.`}}
+ if(t===1){const c=pick(FAMILY);return {q:"Who is this?",o:others(c[0],FAMILY.map(x=>x[0]),2),v:c[1],e:`This is my ${c[0]}.`}}
+ if(t===2){const c=pick(CLASS);return {q:"What is this?",o:others(c[0],CLASS.map(x=>x[0]),2),v:c[1],e:`It is a ${c[0]}.`}}
+ if(t===3){const c=pick(EN_ANIM);return {q:"What animal is it?",o:others(c[0],EN_ANIM.map(x=>x[0]),2),v:c[1],e:`It is a ${c[0]}.`}}
+ const n=R(1,10),e=pick(["⭐","🍎","🎈","🐟"]);return {q:"How many? Choose the word.",o:others(NUMW[n],NUMW.slice(1),2),v:emoRow(e,n),e:`${n} = ${NUMW[n]}.`}}};
+
+SUBJECTS.push({id:"en",name:"English",icon:"💬",col:"--c-en",lang:"en-US",src:"English Kelas 1 · Pronouns, do/does, don't/doesn't",boss:["🦖","Grammar Dino"],chapters:[EN1,EN2,EN3,EN4,EN5]});
 
 const SUB=Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
 const STATIC_COUNT=SUBJECTS.reduce((n,s)=>n+s.chapters.reduce((m,c)=>m+c.qs.length,0),0);
